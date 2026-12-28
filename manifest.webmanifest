@@ -1,0 +1,35 @@
+{
+  "name": "社会医学一遍过 · 讲义 + 题库 + 模考",
+  "short_name": "社医一遍过",
+  "description": "社会医学期末复习助手：10 模块学习讲义、697 道选择题、179 道主观题、错题本、模拟考试与云端学习档案。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f1e6",
+  "theme_color": "#0d4a40",
+  "categories": ["education", "books", "medical"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
