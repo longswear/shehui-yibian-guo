@@ -1507,7 +1507,7 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
       <span><b>社会医学一遍过</b><small>YIBIAN GUO · STUDY ATLAS</small></span>
     </div>
     <h1>账号登录</h1>
-    <p class="auth-sub">登录后可使用学习讲义、1236 道选择题、179 道主观题、模拟考试与云端学习档案。普通学习账号由管理员开通。</p>
+    <p class="auth-sub">登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。普通学习账号由管理员开通。</p>
     <form id="login-form" autocomplete="off" novalidate>
       <label class="auth-field"><span>账号</span>
         <input id="login-user" type="text" inputmode="latin" autocapitalize="none" autocomplete="username" placeholder="请输入账号" aria-label="账号">
@@ -4528,7 +4528,7 @@ function renderQbHome() {
       + '<b>' + h.score + ' 分</b><span>' + h.correct + ' / ' + h.count + ' 题</span><span>' + qbFmtDur(h.usedSec) + '</span></div>';
   }).join('') : '<p class="qb-empty-line">还没有模考记录，先完成一次模拟考试试试。</p>';
   return '<div class="rise qb-wrap">'
-    + qbPageHead('QUESTION BANK', '题库训练', '把 1236 道选择题与 179 道主观题全部装进学习路径：先背题，再练习，最后用模考检验。错题、收藏、掌握标记与成绩自动同步云端。', '')
+    + qbPageHead('QUESTION BANK', '题库训练', '把 697 道选择题与 179 道主观题全部装进学习路径：先背题，再练习，最后用模考检验。错题、收藏、掌握标记与成绩自动同步云端。', '')
     + '<div class="qb-stats">'
     +   '<div class="qb-stat"><small>选择题</small><b>' + QB_QUESTIONS.length + '</b><span>A1 ' + QB_TYPE_COUNTS.A1 + ' · A3 ' + QB_TYPE_COUNTS.A3 + ' · X ' + QB_TYPE_COUNTS.X + '</span></div>'
     +   '<div class="qb-stat"><small>主观题</small><b>' + QB_SUBJECTIVE.length + '</b><span>名解 / 简答 / 论述 / 病例</span></div>'
