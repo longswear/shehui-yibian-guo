@@ -1581,7 +1581,7 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
     <a class="bn-item" data-bn="home" href="#/home"><b>⌂</b><span>首页</span></a>
     <a class="bn-item" data-bn="qb" href="#/qb"><b>题</b><span>题库</span></a>
     <button class="bn-item" type="button" data-toggle-nav><b>☰</b><span>讲义</span></button>
-    <a class="bn-item" data-bn="quiz" href="#/quiz"><b>✓</b><span>自测</span></a>
+    <a class="bn-item" data-bn="wrong" href="#/qb/wrong"><b>错</b><span>错题本</span></a>
     <a class="bn-item" data-bn="profile" href="#/profile"><b>我</b><span>我的</span></a>
   </nav>
 
@@ -1773,7 +1773,6 @@ function buildSidebar() {
   html += '<div class="nav-group"><div class="nav-group-title">学习工具</div>'
     + '<a class="nav-link" data-nav="cheat" href="#/cheat/numbers"><span class="nav-num">≡</span><span class="nav-name">速查手册</span></a>'
     + '<a class="nav-link" data-nav="calc" href="#/calc"><span class="nav-num">∑</span><span class="nav-name">计算工坊</span></a>'
-    + '<a class="nav-link" data-nav="quiz" href="#/quiz"><span class="nav-num">✓</span><span class="nav-name">综合自测</span></a>'
     + '<a class="nav-link" data-nav="guide" href="#/guide"><span class="nav-num">i</span><span class="nav-name">使用说明</span></a>'
     + '</div>';
   $('#side-nav').innerHTML = html;
@@ -1792,7 +1791,11 @@ function updateSidebarActive() {
   $$('.bn-item').forEach(a => {
     const k = a.getAttribute('data-bn');
     if (!k) return;
-    a.classList.toggle('is-active', k === currentRoute.name);
+    const onWrong = currentRoute.name === 'qb' && currentRoute.arg === 'wrong';
+    let active = k === currentRoute.name;
+    if (k === 'wrong' && onWrong) active = true;
+    if (k === 'qb' && onWrong) active = false;
+    a.classList.toggle('is-active', active);
   });
 }
 
@@ -1921,7 +1924,7 @@ function renderHome() {
     + '<div class="section-head"><div><h2><small>Roadmap</small>一条主线，五个阶段</h2></div><p>建议按阶段顺序走：先建立视角，再理解社会如何影响健康，然后学会测量与政策，最后落到研究、保障与服务。</p></div>'
     + '<section class="stage-grid">' + stagesHtml + '</section>'
 
-    + '<div class="section-head"><div><h2><small>Toolbox</small>四个学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；自测中心负责抽查和收错题。</p></div>'
+    + '<div class="section-head"><div><h2><small>Toolbox</small>四个学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；学习档案汇总通关进度、错题与收藏。</p></div>'
     + '<section class="tools-grid">'
     +   '<a class="tool-card" href="#/cheat/numbers"><span class="tool-ico">≡</span><h3>速查手册</h3><p>高频数字卡、52组易混对照、15张公式卡、20位人物年份、10条一句话速记，支持关键词搜索与打印。</p><span class="more">去速查 →</span></a>'
     +   '<a class="tool-card" href="#/calc"><span class="tool-ico">∑</span><h3>计算工坊</h3><p>HRA组合危险分数（默认2.04）、评价年龄四型判断、PYLL减寿年数、APGAR家庭功能自评。</p><span class="more">去算一遍 →</span></a>'
@@ -1999,7 +2002,7 @@ function renderChapter(chId) {
 
   const endNav = '<div class="chapter-end no-print">'
     + (prev ? '<a class="end-link" href="#/ch/' + prev.id + '"><small>← 上一章</small><b>第' + prev.num + '章 ' + esc(prev.title) + '</b></a>' : '<span></span>')
-    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/quiz"><small>全书学完 →</small><b>去综合自测 / 速查手册</b></a>')
+    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/qb/wrong"><small>全书学完 →</small><b>去错题本 / 速查手册</b></a>')
     + '</div>';
 
   return '<div class="rise">'
@@ -2010,7 +2013,7 @@ function renderChapter(chId) {
     +   '<div class="chapter-meta"><span>预计 <b>' + (ch.minutes || 30) + ' 分钟</b></span><span>重要度 <b class="stars">' + stars(ch.priority) + '</b> <b>' + priorityText(ch.priority) + '</b></span><span>章末自测 <b>5题</b></span><span>最佳 <b id="ch-best-' + ch.id + '">' + (state.best[ch.id] === undefined ? '—' : state.best[ch.id] + '/5') + '</b></span></div>'
     +   '<div class="chapter-actions no-print">'
     +     '<button type="button" class="btn ' + (done ? 'ghost' : 'primary') + '" data-complete-toggle="' + ch.id + '">' + (done ? '✓ 已通关（点击取消）' : '标记本章已通关') + '</button>'
-    +     '<a class="btn ghost" href="#/quiz/random">随机自测</a>'
+    +     '<a class="btn ghost" href="#/qb/wrong">错题本</a>'
     +     '<button type="button" class="btn ghost" data-print>打印本章</button>'
     +   '</div>'
     + '</header>'
@@ -2542,7 +2545,7 @@ function renderWrongEmpty() {
     + '<div class="runner-score" style="font-size:44px;color:var(--pine)">0</div>'
     + '<h2>错题本还是空的</h2>'
     + '<p>先去做一组随机10题，或者从第1章开始按章自测；答错的题会自动收进来。</p>'
-    + '<div class="calc-actions" style="justify-content:center"><a class="btn primary" href="#/quiz/random">随机10题练一组</a><a class="btn ghost" href="#/quiz">回自测中心</a></div>'
+    + '<div class="calc-actions" style="justify-content:center"><a class="btn primary" href="#/qb/practice">去题库练习</a><a class="btn ghost" href="#/qb/wrong">错题本</a></div>'
     + '</div></div>';
 }
 
@@ -3652,7 +3655,7 @@ function renderChapter(chId) {
   const tags = (ch.tags || []).slice(0, 8).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   const endNav = '<div class="chapter-end no-print">'
     + (prev ? '<a class="end-link" href="#/ch/' + prev.id + '"><small>← 上一章</small><b>第' + prev.num + '章 ' + esc(prev.title) + '</b></a>' : '<span></span>')
-    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/quiz"><small>全书学完 →</small><b>去综合自测 / 速查手册</b></a>')
+    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/qb/wrong"><small>全书学完 →</small><b>去错题本 / 速查手册</b></a>')
     + '</div>';
   return '<div class="rise">'
     + '<header class="chapter-hero" data-num="' + pad2(ch.num) + '">'
@@ -3662,7 +3665,7 @@ function renderChapter(chId) {
     +   '<div class="chapter-meta"><span>预计 <b>' + (ch.minutes || 30) + ' 分钟</b></span><span>重要度 <b class="stars">' + stars(ch.priority) + '</b> <b>' + priorityText(ch.priority) + '</b></span><span>章末自测 <b>5题</b></span><span>最佳 <b id="ch-best-' + ch.id + '">' + (state.best[ch.id] === undefined ? '—' : state.best[ch.id] + '/5') + '</b></span></div>'
     +   '<div class="chapter-actions no-print">'
     +     '<button type="button" class="btn ' + (done ? 'ghost' : 'primary') + '" data-complete-toggle="' + ch.id + '">' + (done ? '✓ 已通关（点击取消）' : '标记本章已通关') + '</button>'
-    +     '<a class="btn ghost" href="#/quiz/random">随机自测</a>'
+    +     '<a class="btn ghost" href="#/qb/wrong">错题本</a>'
     +     '<button type="button" class="btn ghost" data-print>打印本章</button>'
     +   '</div>'
     + '</header>'
@@ -5477,7 +5480,6 @@ function buildSidebar() {
   html += '<div class="nav-group"><div class="nav-group-title">学习工具</div>'
     + '<a class="nav-link" data-nav="cheat" href="#/cheat/numbers"><span class="nav-num">≡</span><span class="nav-name">速查手册</span></a>'
     + '<a class="nav-link" data-nav="calc" href="#/calc"><span class="nav-num">∑</span><span class="nav-name">计算工坊</span></a>'
-    + '<a class="nav-link" data-nav="quiz" href="#/quiz"><span class="nav-num">✓</span><span class="nav-name">综合自测</span></a>'
     + '<a class="nav-link" data-nav="guide" href="#/guide"><span class="nav-num">i</span><span class="nav-name">使用说明</span></a>'
     + '</div>';
   html += '<div class="nav-group"><div class="nav-group-title">我的</div>'
@@ -5582,11 +5584,10 @@ function renderHome() {
     + '<div class="section-head"><div><h2><small>Roadmap</small>一条主线，五个阶段</h2></div><p>建议按阶段顺序走：先建立视角，再理解社会如何影响健康，然后学会测量与政策，最后落到研究、保障与服务。</p></div>'
     + '<section class="stage-grid">' + stagesHtml + '</section>'
 
-    + '<div class="section-head"><div><h2><small>Toolbox</small>学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；自测中心负责抽查和收错题。</p></div>'
+    + '<div class="section-head"><div><h2><small>Toolbox</small>学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；学习档案汇总通关进度、错题与收藏。</p></div>'
     + '<section class="tools-grid">'
     +   '<a class="tool-card" href="#/cheat/numbers"><span class="tool-ico">≡</span><h3>速查手册</h3><p>高频数字卡、易混对照、公式卡、人物年份与一句话速记，支持关键词搜索与打印。</p><span class="more">去速查 →</span></a>'
     +   '<a class="tool-card" href="#/calc"><span class="tool-ico">∑</span><h3>计算工坊</h3><p>HRA 组合危险分数、评价年龄四型判断、PYLL 减寿年数、APGAR 家庭功能自评。</p><span class="more">去算一遍 →</span></a>'
-    +   '<a class="tool-card" href="#/quiz"><span class="tool-ico">✓</span><h3>综合自测</h3><p>随机抽 10 题、按章刷 5 题、错题本重练；答对移出，答错保留，进度云端同步。</p><span class="more">去自测 →</span></a>'
     +   '<a class="tool-card" href="#/profile"><span class="tool-ico">我</span><h3>学习档案</h3><p>查看讲义达标、题库正确率、模考成绩与错题收藏，可导出备份或手动同步。</p><span class="more">看档案 →</span></a>'
     + '</section>'
 
@@ -5630,6 +5631,7 @@ function renderGuide() {
 function render() {
   if (!smReady) return;
   const route = parseHash();
+  if (route.name === 'quiz') { location.hash = '#/qb/wrong'; return; }
   currentRoute = route;
   if (!(route.name === 'qb' && route.arg === 'mock')) qbMockResult = null;
   document.body.classList.remove('nav-open');
