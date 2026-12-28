@@ -1226,12 +1226,17 @@ details.more-extra > summary {
 .auth-pass{position:relative}
 .auth-pass input{padding-right:58px}
 .auth-pass button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--pine-mist);color:var(--pine);font-size:12px;border-radius:8px;padding:5px 10px;cursor:pointer}
-#login-form input,.modal-field input,.modal-field select,.qb-searchbox input,.profile-actions input{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:.2s}
-#login-form input:focus,.modal-field input:focus,.modal-field select:focus,.qb-searchbox input:focus{border-color:var(--pine-3);box-shadow:0 0 0 3px rgba(60,127,111,.16)}
-#login-error{margin:12px 0 0;background:#fff1ef;border:1px solid #f2c4bc;color:#9b2c1c;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.6}
-#login-submit{width:100%;margin-top:16px;padding:12px 18px;font-size:14.5px;border:0;border-radius:99px;background:var(--pine);color:#fbf8ee;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(13,74,64,.25)}
-#login-submit:hover{background:var(--pine-2)}
-#login-submit:disabled{opacity:.6;cursor:wait}
+#login-form input,#register-panel input,.modal-field input,.modal-field select,.qb-searchbox input,.profile-actions input{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:.2s}
+#login-form input:focus,#register-panel input:focus,.modal-field input:focus,.modal-field select:focus,.qb-searchbox input:focus{border-color:var(--pine-3);box-shadow:0 0 0 3px rgba(60,127,111,.16)}
+#login-error,.auth-error{margin:12px 0 0;background:#fff1ef;border:1px solid #f2c4bc;color:#9b2c1c;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.6;word-break:break-word}
+#login-submit,#reg-verify-btn,#reg-submit{width:100%;margin-top:16px;padding:12px 18px;font-size:14.5px;border:0;border-radius:99px;background:var(--pine);color:#fbf8ee;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(13,74,64,.25)}
+#login-submit:hover,#reg-verify-btn:hover,#reg-submit:hover{background:var(--pine-2)}
+#login-submit:disabled,#reg-verify-btn:disabled,#reg-submit:disabled{opacity:.6;cursor:wait}
+.auth-switch{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.auth-switch button{border:0;background:none;color:var(--pine);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 6px;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.auth-switch button:hover{color:var(--terra)}
+.reg-ok{margin:2px 0 4px;background:#eef7f2;border:1px solid #bfdccb;color:#1f5c46;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.6}
+.auth-hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:6px 0 0}
 .auth-foot{margin:14px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 #boot-loading{position:fixed;inset:0;z-index:500;background:rgba(12,68,59,.92);color:#f6f1e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 #boot-loading p{font-size:14px;margin:0;letter-spacing:.04em}
@@ -1419,6 +1424,14 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .profile-notes li{margin:4px 0}
 
 /* 管理后台 */
+.admin-card-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.admin-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-card-head h2{font-size:17px;color:var(--pine);margin:0 0 3px}
+.admin-card-result{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 2px;padding:11px 13px;background:#f3f8f4;border:1px dashed var(--pine-3);border-radius:12px}
+.admin-card-label{font-size:12px;color:var(--pill);font-weight:700;flex-basis:100%}
+.admin-card-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(16px,3.4vw,22px);font-weight:800;letter-spacing:.06em;color:var(--pine);user-select:all;word-break:break-all}
+.admin-card-copied{font-size:12px;color:var(--pine);font-weight:700}
+.admin-card-notice{font-size:12.5px;color:#9b2c1c;margin:8px 0 0}
 .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
 .admin-toolbar .qb-searchbox{max-width:420px}
 .admin-toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
@@ -1527,8 +1540,8 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
       <span class="brand-seal">社医</span>
       <span><b>社会医学一遍过</b><small>YIBIAN GUO · STUDY ATLAS</small></span>
     </div>
-    <h1>账号登录</h1>
-    <p class="auth-sub">登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。普通学习账号由管理员开通。</p>
+    <h1 id="auth-title">账号登录</h1>
+    <p class="auth-sub" id="auth-sub">登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。</p>
     <form id="login-form" autocomplete="off" novalidate>
       <label class="auth-field"><span>账号</span>
         <input id="login-user" type="text" inputmode="latin" autocapitalize="none" autocomplete="username" placeholder="请输入账号" aria-label="账号">
@@ -1541,8 +1554,37 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
       </label>
       <div id="login-error" hidden role="alert"></div>
       <button type="submit" id="login-submit">进入学习 →</button>
+      <p class="auth-switch">已有卡密？<button type="button" id="auth-to-register">注册新账号</button></p>
     </form>
-    <p class="auth-foot">账号由管理员统一开通 · 学习进度自动保存到云端<br>忘记密码请联系管理员重置</p>
+
+    <div id="register-panel" hidden>
+      <div id="reg-step1">
+        <label class="auth-field"><span>注册卡密</span>
+          <input id="reg-card" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="SM-XXXX-XXXX-XXXX" aria-label="注册卡密">
+        </label>
+        <p class="auth-hint">卡密由管理员生成，一张卡密只能注册 1 个账号，注册成功后自动失效。</p>
+        <div id="reg-error1" class="auth-error" hidden role="alert"></div>
+        <button type="button" id="reg-verify-btn">验证卡密 →</button>
+        <p class="auth-switch"><button type="button" id="auth-to-login">← 返回登录</button></p>
+      </div>
+      <div id="reg-step2" hidden>
+        <div class="reg-ok">✓ 卡密有效，请设置你的学习账号</div>
+        <label class="auth-field"><span>账号</span>
+          <input id="reg-user" type="text" inputmode="latin" autocapitalize="none" autocomplete="username" placeholder="2—24 位小写字母、数字、- 或 _" aria-label="新账号">
+        </label>
+        <label class="auth-field"><span>密码</span>
+          <input id="reg-pass" type="password" autocomplete="new-password" placeholder="6—64 位，请牢记" aria-label="新密码">
+        </label>
+        <label class="auth-field"><span>确认密码</span>
+          <input id="reg-pass2" type="password" autocomplete="new-password" placeholder="再输入一次密码" aria-label="确认密码">
+        </label>
+        <div id="reg-error2" class="auth-error" hidden role="alert"></div>
+        <button type="button" id="reg-submit">创建账号并登录 →</button>
+        <p class="auth-switch"><button type="button" id="auth-to-login2">← 返回登录</button></p>
+      </div>
+    </div>
+
+    <p class="auth-foot">普通账号可由管理员开通，或凭卡密自助注册 · 学习进度自动保存到云端<br>忘记密码请联系管理员重置</p>
   </div>
 </div>
 
@@ -3905,6 +3947,121 @@ function setLoginError(msg) {
   box.textContent = msg;
 }
 
+let REG = { code: '', verified: false, busy: false };
+function setRegError(step, msg) {
+  const box = document.getElementById(step === 1 ? 'reg-error1' : 'reg-error2');
+  if (!box) return;
+  if (!msg) { box.hidden = true; box.textContent = ''; return; }
+  box.hidden = false;
+  box.textContent = msg;
+}
+function showRegStep(step) {
+  const s1 = document.getElementById('reg-step1');
+  const s2 = document.getElementById('reg-step2');
+  if (s1) s1.hidden = step !== 1;
+  if (s2) s2.hidden = step !== 2;
+}
+function setAuthMode(mode) {
+  const isReg = mode === 'register';
+  const loginForm = document.getElementById('login-form');
+  const regPanel = document.getElementById('register-panel');
+  const title = document.getElementById('auth-title');
+  const sub = document.getElementById('auth-sub');
+  if (loginForm) loginForm.hidden = isReg;
+  if (regPanel) regPanel.hidden = !isReg;
+  if (title) title.textContent = isReg ? '卡密注册' : '账号登录';
+  if (sub) sub.textContent = isReg
+    ? '输入管理员发给你的注册卡密，验证通过后即可创建自己的学习账号。'
+    : '登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。';
+  if (isReg) {
+    REG = { code: '', verified: false, busy: false };
+    showRegStep(1);
+    setRegError(1, ''); setRegError(2, '');
+    const c = document.getElementById('reg-card');
+    if (c) {
+      c.value = '';
+      setTimeout(function() { try { c.focus({ preventScroll: true }); } catch (e) {} }, 50);
+    }
+  } else {
+    setLoginError('');
+    const u = document.getElementById('login-user');
+    if (u) setTimeout(function() { try { u.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+}
+
+async function verifyRegCard() {
+  if (REG.busy) return;
+  const input = document.getElementById('reg-card');
+  const raw = input ? input.value.trim() : '';
+  setRegError(1, '');
+  if (!raw) { setRegError(1, '请输入卡密'); return; }
+  REG.busy = true;
+  const btn = document.getElementById('reg-verify-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '正在验证…'; }
+  try {
+    await api('sm.checkCard', { cardCode: raw });
+    REG.code = raw;
+    REG.verified = true;
+    showRegStep(2);
+    const u = document.getElementById('reg-user');
+    if (u) setTimeout(function() { try { u.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  } catch (err) {
+    setRegError(1, (err && err.message) || '卡密验证失败，请稍后重试');
+  } finally {
+    REG.busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = '验证卡密 →'; }
+  }
+}
+
+async function doRegister() {
+  if (REG.busy) return;
+  setRegError(2, '');
+  const uEl = document.getElementById('reg-user');
+  const pEl = document.getElementById('reg-pass');
+  const p2El = document.getElementById('reg-pass2');
+  const username = (uEl ? uEl.value : '').trim().toLowerCase();
+  const password = pEl ? pEl.value : '';
+  const pass2 = p2El ? p2El.value : '';
+  if (!REG.code) { showRegStep(1); setRegError(1, '请先验证卡密'); return; }
+  if (!/^[a-z0-9][a-z0-9_-]{1,23}$/.test(username)) { setRegError(2, '账号需为 2—24 位小写字母、数字、- 或 _，且以字母或数字开头'); return; }
+  if (password.length < 6 || password.length > 64) { setRegError(2, '密码长度需为 6—64 位'); return; }
+  if (password !== pass2) { setRegError(2, '两次输入的密码不一致'); return; }
+  REG.busy = true;
+  const btn = document.getElementById('reg-submit');
+  if (btn) { btn.disabled = true; btn.textContent = '正在创建账号…'; }
+  showLoading('正在创建账号…');
+  try {
+    const res = await api('sm.register', { cardCode: REG.code, username: username, password: password, device: getDevice() });
+    AUTH.token = res.token;
+    AUTH.user = res.user;
+    try { localStorage.setItem(SM_TOKEN_KEY, res.token); } catch (e) {}
+    REG = { code: '', verified: false, busy: false };
+    showLoading('正在加载学习内容…');
+    try {
+      const bundle = await loadContentBundle(res.token, res.contentVersion);
+      CONTENT = bundle;
+      bootAppWithContent(res.state, res.contentVersion);
+      toast('注册成功，欢迎 ' + res.user.username);
+    } catch (loadErr) {
+      showLoading('账号已创建，正在进入…');
+      setTimeout(function() { location.reload(); }, 400);
+    }
+  } catch (err) {
+    const msg = (err && err.message) || '注册失败，请稍后重试';
+    hideLoading();
+    if (err && (err.code === 'CARD_INVALID' || err.code === 'CARD_USED' || err.code === 'CARD_FAIL')) {
+      REG.code = ''; REG.verified = false;
+      showRegStep(1);
+      setRegError(1, msg);
+    } else {
+      setRegError(2, msg);
+    }
+  } finally {
+    REG.busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = '创建账号并登录 →'; }
+  }
+}
+
 function showLoading(msg) {
   const el = document.getElementById('boot-loading');
   const m = document.getElementById('boot-msg');
@@ -3923,6 +4080,7 @@ function showAuthScreen(msg) {
   if (app) app.hidden = true;
   if (auth) auth.hidden = false;
   hideLoading();
+  setAuthMode('login');
   setLoginError(msg || '');
   if (location.hash && location.hash !== '#/login') {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -4148,7 +4306,7 @@ function bootAppWithContent(serverState, version) {
   state = mergeYbState(localYb, serverState && serverState.yb);
   qbState = normalizeQbState(mergeQbState(localQb, serverState && serverState.qb));
   qbUi = defaultQbUi();
-  ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '' };
+  ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '', lastCard: '', cardBusy: false, cardNotice: '' };
   smCurrentUser = AUTH.user;
   smReady = true;
   smLastSyncAt = 0;
@@ -4233,6 +4391,22 @@ async function bootCloud() {
       eye.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
     });
   }
+
+  // 卡密注册面板
+  const toReg = document.getElementById('auth-to-register');
+  if (toReg) toReg.addEventListener('click', function() { setAuthMode('register'); });
+  const toLogin1 = document.getElementById('auth-to-login');
+  if (toLogin1) toLogin1.addEventListener('click', function() { setAuthMode('login'); });
+  const toLogin2 = document.getElementById('auth-to-login2');
+  if (toLogin2) toLogin2.addEventListener('click', function() { setAuthMode('login'); });
+  const verifyBtn = document.getElementById('reg-verify-btn');
+  if (verifyBtn) verifyBtn.addEventListener('click', function() { verifyRegCard(); });
+  const regSubmit = document.getElementById('reg-submit');
+  if (regSubmit) regSubmit.addEventListener('click', function() { doRegister(); });
+  const regCard = document.getElementById('reg-card');
+  if (regCard) regCard.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); verifyRegCard(); } });
+  const regPass2 = document.getElementById('reg-pass2');
+  if (regPass2) regPass2.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); doRegister(); } });
 
   // 用户菜单
   document.addEventListener('click', function(e) {
@@ -5160,7 +5334,7 @@ function qbMockJump(i) {
 /* =========================================================
    个人中心、管理员后台、弹窗、备份导入导出
    ========================================================= */
-let ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '' };
+let ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '', lastCard: '', cardBusy: false, cardNotice: '' };
 let ADMIN_MODAL = null;
 let ADMIN_BUSY = false;
 
@@ -5220,6 +5394,58 @@ function syncProfileSyncLabel() {
 }
 
 /* ---------------- 管理员后台 ---------------- */
+async function generateAdminCard() {
+  if (ADMIN.cardBusy) return;
+  if (!(AUTH.user && AUTH.user.role === 'admin')) { toast('仅管理员可生成卡密'); return; }
+  ADMIN.cardBusy = true;
+  ADMIN.cardNotice = '';
+  renderAdminIntoView();
+  try {
+    const res = await api('sm.admin.generateCard', { token: AUTH.token });
+    ADMIN.lastCard = res.cardCode || '';
+    if (ADMIN.data && ADMIN.data.totals) ADMIN.data.totals.cardsUnused = (ADMIN.data.totals.cardsUnused || 0) + 1;
+  } catch (err) {
+    if (err && err.code === 'AUTH') { forceLogout('登录状态已失效，请重新登录'); return; }
+    ADMIN.cardNotice = (err && err.message) || '卡密生成失败，请稍后重试';
+  } finally {
+    ADMIN.cardBusy = false;
+    renderAdminIntoView();
+  }
+}
+
+function adminCopyCard() {
+  const code = ADMIN.lastCard;
+  if (!code) { toast('暂无可复制的卡密'); return; }
+  const done = function() {
+    const el = document.getElementById('admin-card-copied');
+    if (el) el.hidden = false;
+    toast('卡密已复制');
+  };
+  const fallback = function() {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, code.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) done(); else toast('复制失败，请手动选择卡密复制');
+    } catch (e) {
+      toast('复制失败，请手动选择卡密复制');
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
 async function loadAdminOverview(force) {
   if (!(AUTH.user && AUTH.user.role === 'admin')) return;
   if (ADMIN.loading) return;
@@ -5293,7 +5519,7 @@ function renderAdmin() {
     : '<div class="qb-empty"><b>没有找到账号</b><p>换个关键词，或点“新增账号”开通一个。</p></div>';
   const content = d.content || {};
   return '<div class="rise qb-wrap">'
-    + qbPageHead('ADMIN', '管理员后台', '查看所有学习账号的进度与成绩、新增账号、修改密码、查看密码、停用/启用或删除账号。数据来自微信云开发，实时读取。', '')
+    + qbPageHead('ADMIN', '管理员后台', '查看所有学习账号的进度与成绩、新增账号、生成注册卡密、修改密码、查看密码、停用/启用或删除账号。数据来自微信云开发，实时读取。', '')
     + '<div class="qb-stats">'
     +   '<div class="qb-stat"><small>账号总数</small><b>' + (t.accounts || 0) + '</b><span>普通账号 ' + (t.users || 0) + ' 个</span></div>'
     +   '<div class="qb-stat"><small>24 小时活跃</small><b>' + (t.active24h || 0) + '</b><span>按最近登录时间统计</span></div>'
@@ -5301,6 +5527,18 @@ function renderAdmin() {
     +   '<div class="qb-stat"><small>题库已练总计</small><b>' + (t.qbAnsweredTotal || 0) + '</b><span>累计作答 ' + (t.qbAttemptsTotal || 0) + ' 次</span></div>'
     +   '<div class="qb-stat"><small>累计正确率</small><b>' + (t.qbAccuracy || 0) + '%</b><span>答对 ' + (t.qbCorrectTotal || 0) + ' / ' + (t.qbAttemptsTotal || 0) + '</span></div>'
     +   '<div class="qb-stat"><small>云端内容版本</small><b>' + esc(content.version || '—') + '</b><span>选择 ' + (content.choiceCount || 0) + ' · 主观 ' + (content.subjCount || 0) + '</span></div>'
+    + '</div>'
+    + '<div class="admin-card-panel">'
+    +   '<div class="admin-card-head"><div><h2>注册卡密</h2><p class="qb-sub">每次生成 1 个随机卡密，发给要注册的用户；一张卡密只能注册 1 个账号，注册成功后立即销毁作废。</p></div>'
+    +   '<button type="button" class="btn primary small" data-admin-gencard' + (ADMIN.cardBusy ? ' disabled' : '') + '>' + (ADMIN.cardBusy ? '生成中…' : '生成卡密') + '</button></div>'
+    +   (ADMIN.cardNotice ? '<p class="admin-card-notice">' + esc(ADMIN.cardNotice) + '</p>' : '')
+    +   (ADMIN.lastCard
+        ? '<div class="admin-card-result"><span class="admin-card-label">新卡密（仅本次显示，刷新后不再保留，请立即复制发给用户）</span>'
+          + '<span class="admin-card-code" id="admin-card-code">' + esc(ADMIN.lastCard) + '</span>'
+          + '<button type="button" class="btn ghost small" data-admin-copycard>复制卡密</button>'
+          + '<span class="admin-card-copied" id="admin-card-copied" hidden>已复制</span></div>'
+        : '')
+    +   '<p class="qb-sub" style="margin:10px 0 0">当前可用卡密：<b>' + (t.cardsUnused || 0) + '</b> 张</p>'
     + '</div>'
     + '<div class="admin-toolbar">'
     +   '<div class="qb-searchbox"><input id="admin-search" type="search" value="' + esc(ADMIN.search) + '" placeholder="搜索账号名 / 角色 / 状态"><button type="button" class="btn ghost small" data-admin-search>搜索</button></div>'
@@ -5813,6 +6051,8 @@ document.addEventListener('click', function(e) {
 
   /* —— 管理员后台 —— */
   if (hit('[data-admin-refresh]')) { loadAdminOverview(true); return; }
+  if (hit('[data-admin-gencard]')) { generateAdminCard(); return; }
+  if (hit('[data-admin-copycard]')) { adminCopyCard(); return; }
   if (hit('[data-admin-add]')) { openModal('add', {}); return; }
   const eye = hit('[data-admin-eye]');
   if (eye) {
