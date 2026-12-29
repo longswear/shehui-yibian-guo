@@ -1392,7 +1392,7 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .qb-sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .qb-sheet-head b{font-family:var(--serif);color:var(--pine);font-size:15px}
 .qb-sheet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:320px;overflow-y:auto;padding:2px}
-.qb-sheet-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 0;font-size:11.5px;font-family:var(--mono);cursor:pointer;line-height:1.4}
+.qb-sheet-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 0;font-size:11.5px;font-family:var(--mono);cursor:pointer;line-height:1.4;position:relative}
 .qb-sheet-btn:hover{border-color:var(--pine-3)}
 .qb-sheet-btn.answered{background:var(--pine-soft);border-color:var(--pine-3);color:var(--pine);font-weight:700}
 .qb-sheet-btn.current{outline:2px solid var(--terra);outline-offset:1px}
@@ -1404,7 +1404,9 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .qb-sheet-btn.right{background:#e9f6ef;border-color:#2f9e6b;color:#1c6b45;font-weight:700}
 .qb-sheet-btn.wrong{background:#fff1ef;border-color:#c0392b;color:#9b2c1c;font-weight:700}
 .qb-sheet-btn.new{background:#f4f1e9;border-color:var(--line);color:var(--muted)}
+.qb-sheet-btn.pending{background:#eef4fb;border:1px dashed #6c92c4;color:#355f95;font-weight:700}
 .qb-sheet-btn:disabled{opacity:1;cursor:default}
+.qb-sheet-star{position:absolute;top:0;right:2px;font-size:9px;line-height:1;color:#e0a11b;text-shadow:0 0 1px #fff;pointer-events:none;font-family:"Segoe UI Symbol","Arial Unicode MS",sans-serif}
 .qb-sheet-legend{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .qb-sheet-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-left:4px}
 .qb-sheet-legend i:first-child{margin-left:0}
@@ -4455,6 +4457,7 @@ function qbRec(id) { return qbState.records[id] || null; }
 function qbIsMastered(id) { return !!(qbState.records[id] && qbState.records[id].m); }
 function qbIsWrong(id) { return !!qbState.wrong[id]; }
 function qbIsFav(id) { return qbState.favs.indexOf(Number(id)) >= 0; }
+function qbSheetStarHtml(id) { return qbIsFav(id) ? '<span class="qb-sheet-star" aria-hidden="true">★</span>' : ''; }
 function qbSubjMastered(id) { return !!(qbState.subj[id] && qbState.subj[id].m); }
 
 /* 按章练习：某章全部题目、单题状态与章节答题卡统计 */
@@ -4793,8 +4796,9 @@ function qbChapterSheetHtml(ch) {
   const list = qbChapterQs(ch);
   return list.map(function(q, i) {
     const st = qbQuestionStatus(q);
-    const label = '第 ' + (i + 1) + ' 题 ' + (st === 'right' ? '答对' : st === 'wrong' ? '答错' : '没做过');
-    return '<button type="button" class="qb-sheet-btn ' + st + '" data-qb-chapter-jump="' + i + '" data-ch="' + esc(ch) + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</button>';
+    const fav = qbIsFav(q.id);
+    const label = '第 ' + (i + 1) + ' 题 ' + (st === 'right' ? '答对' : st === 'wrong' ? '答错' : '没做过') + (fav ? ' · 已收藏' : '');
+    return '<button type="button" class="qb-sheet-btn ' + st + (fav ? ' is-fav' : '') + '" data-qb-chapter-jump="' + i + '" data-ch="' + esc(ch) + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + qbSheetStarHtml(q.id) + '</button>';
   }).join('');
 }
 
@@ -4823,7 +4827,7 @@ function renderQbChapter(ch) {
     + '</div>'
     + '<section class="qb-panel qb-chapter-sheet-panel">'
     +   '<div class="qb-panel-head"><h2>章节答题卡</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>没做过</span></div>'
-    +   '<p class="qb-sub">绿色=最近一次答对，红色=最近一次答错，灰色=没做过。点击任意题号可从该题开始全章练习。</p>'
+    +   '<p class="qb-sub">绿色=最近一次答对，红色=最近一次答错，灰色=没做过；题号右上角 ★ 表示已收藏。点击任意题号可从该题开始全章练习。</p>'
     +   '<div class="qb-sheet-grid qb-chapter-sheet-grid">' + qbChapterSheetHtml(ch) + '</div>'
     + '</section>'
     + '</div>';
@@ -4834,14 +4838,59 @@ function qbPracticeAnsweredCount(p) {
   return p.ids.filter(function(id) { return !!p.submitted[id]; }).length;
 }
 
-function qbPracticeSheetHtml(p, clickable) {
+function qbPracticeSheetStatus(p, id, useHistory, allowPending) {
+  if (p.submitted[id]) return p.results[id] ? 'right' : 'wrong';
+  if (allowPending && p.answers && p.answers[id] && p.answers[id].length) return 'pending';
+  if (useHistory) {
+    const q = QB_BY_ID[id];
+    if (q) return qbQuestionStatus(q);
+  }
+  return 'new';
+}
+
+/* 章节练习：答题卡与统计采用“最近一次”状态，自动合并此前练习记录 */
+function qbPracticeMergedStats(p) {
+  let right = 0, wrong = 0, fresh = 0;
+  const useHistory = !!p.chapter;
+  (p.ids || []).forEach(function(id) {
+    const st = qbPracticeSheetStatus(p, id, useHistory, false);
+    if (st === 'right') right += 1;
+    else if (st === 'wrong') wrong += 1;
+    else fresh += 1;
+  });
+  return { right: right, wrong: wrong, fresh: fresh, answered: right + wrong, total: (p.ids || []).length };
+}
+
+function qbPracticeSheetHtml(p, clickable, useHistory) {
   return p.ids.map(function(id, i) {
-    const st = p.submitted[id] ? (p.results[id] ? 'right' : 'wrong') : 'new';
-    const label = '第 ' + (i + 1) + ' 题 ' + (st === 'right' ? '答对' : st === 'wrong' ? '答错' : '未做') + (i === p.idx ? '（当前题）' : '');
-    if (clickable === false) return '<span class="qb-sheet-btn ' + st + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</span>';
-    const cls = 'qb-sheet-btn ' + st + (i === p.idx ? ' current' : '');
-    return '<button type="button" class="' + cls + '" data-qb-practice-jump="' + i + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</button>';
+    const q = QB_BY_ID[id];
+    const st = qbPracticeSheetStatus(p, id, useHistory, clickable !== false);
+    const hist = !!useHistory && !p.submitted[id] && (st === 'right' || st === 'wrong');
+    const fav = qbIsFav(q ? q.id : id);
+    const star = qbSheetStarHtml(q ? q.id : id);
+    const stText = st === 'right' ? '答对' : st === 'wrong' ? '答错' : st === 'pending' ? '已选待提交' : '未做';
+    const label = '第 ' + (i + 1) + ' 题 ' + stText
+      + (hist ? '（此前已做）' : '') + (i === p.idx ? '（当前题）' : '') + (fav ? ' · 已收藏' : '');
+    const cls = 'qb-sheet-btn ' + st + (fav ? ' is-fav' : '') + (hist ? ' is-history' : '');
+    if (clickable === false) return '<span class="' + cls + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + star + '</span>';
+    return '<button type="button" class="' + cls + (i === p.idx ? ' current' : '') + '" data-qb-practice-jump="' + i + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + star + '</button>';
   }).join('');
+}
+
+/* 选好选项但未点提交就切题时：自动提交当前题，避免作答记录丢失 */
+function qbPracticeAutoSubmitCurrent() {
+  const p = qbUi.practice;
+  if (!p || p.done) return '';
+  const q = QB_BY_ID[p.ids[p.idx]];
+  if (!q || p.submitted[q.id]) return '';
+  const sel = p.answers[q.id] || [];
+  if (!sel.length) return '';
+  const ok = qbApplyResult(q, sel, true);
+  p.submitted[q.id] = true;
+  p.results[q.id] = ok;
+  if (ok) p.correct += 1;
+  else { p.wrong += 1; p.wrongIds.push(q.id); }
+  return ok ? 'right' : 'wrong';
 }
 
 function startQbPractice(opts) {
@@ -4893,6 +4942,7 @@ function qbPracticeGoTo(idx, dir, animOpts) {
   if (!p || p.done || qbSlideBusyNow()) return false;
   idx = Math.max(0, Math.min(p.ids.length - 1, Number(idx)));
   if (idx === p.idx) { p.idx = idx; return false; }
+  const auto = qbPracticeAutoSubmitCurrent();
   const actualDir = dir || (idx > p.idx ? 1 : -1);
   const host = document.getElementById('qb-practice-card');
   qbSlideSwap(host, actualDir, function() {
@@ -4902,6 +4952,7 @@ function qbPracticeGoTo(idx, dir, animOpts) {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     }
   }, animOpts);
+  if (auto) toast('已自动提交：' + (auto === 'right' ? '回答正确' : '回答错误'));
   return true;
 }
 
@@ -4913,11 +4964,17 @@ function qbPracticeMove(delta, animOpts) {
       qbPracticeGoTo(p.idx + 1, 1, animOpts);
       return true;
     }
+    const auto = qbPracticeAutoSubmitCurrent();
     const firstUnanswered = p.ids.findIndex(function(id) { return !p.submitted[id]; });
     if (firstUnanswered >= 0 && firstUnanswered !== p.idx) {
       qbPracticeGoTo(firstUnanswered, 1, animOpts);
-      toast('还有未做题，已跳到第一道未做题');
+      toast((auto ? '已自动提交；' : '') + '还有未做题，已跳到第一道未做题');
       return true;
+    }
+    if (auto) {
+      updatePracticeDom();
+      toast('已自动提交：' + (auto === 'right' ? '回答正确' : '回答错误'));
+      return false;
     }
     toast('已经是最后一题');
     return false;
@@ -4979,16 +5036,15 @@ function updatePracticeDom() {
   if (!p) return;
   const host = document.getElementById('qb-practice-card');
   if (host) host.innerHTML = qbPracticeCardHtml(p);
-  const answered = qbPracticeAnsweredCount(p);
-  const unanswered = Math.max(0, p.ids.length - answered);
+  const stats = qbPracticeMergedStats(p);
   const pill = document.getElementById('qb-practice-stats');
-  if (pill) pill.textContent = '答对 ' + p.correct + ' · 答错 ' + p.wrong + ' · 未做 ' + unanswered;
+  if (pill) pill.textContent = '答对 ' + stats.right + ' · 答错 ' + stats.wrong + ' · 未做 ' + stats.fresh;
   const bar = document.getElementById('qb-practice-bar');
-  if (bar) bar.style.width = (p.ids.length ? ((answered / p.ids.length) * 100) : 0).toFixed(1) + '%';
+  if (bar) bar.style.width = (stats.total ? ((stats.answered / stats.total) * 100) : 0).toFixed(1) + '%';
   const sheet = document.getElementById('qb-practice-sheet');
-  if (sheet) sheet.innerHTML = qbPracticeSheetHtml(p);
+  if (sheet) sheet.innerHTML = qbPracticeSheetHtml(p, true, !!p.chapter);
   const fin = document.getElementById('qb-practice-finish-btn');
-  if (fin) fin.textContent = '查看结果（已答 ' + answered + ' / ' + p.ids.length + '）';
+  if (fin) fin.textContent = '查看结果（已答 ' + stats.answered + ' / ' + stats.total + '）';
 }
 
 function finishQbPractice(force) {
@@ -5017,47 +5073,56 @@ function renderQbPractice() {
   }
   if (p.done) {
     const total = p.ids.length;
-    const answered = qbPracticeAnsweredCount(p);
-    const unanswered = Math.max(0, total - answered);
-    const acc = answered ? Math.round(p.correct / answered * 100) : 0;
     const isChapter = !!p.chapter;
-    const wrongCards = p.wrongIds.length ? p.wrongIds.map(function(id, i) { const q = QB_BY_ID[id]; return q ? qbStudyCard(q, i) : ''; }).join('')
-      : (unanswered ? '<div class="qb-empty"><b>本组没有错题</b><p>还有 ' + unanswered + ' 题未做，可以在章节答题卡中继续完成。</p></div>'
-        : '<div class="qb-empty"><b>本组全部答对！</b><p>可以继续随机练一组，或者去模拟考试检验速度。</p></div>');
+    const sessionAnswered = qbPracticeAnsweredCount(p);
+    const sessionUnanswered = Math.max(0, total - sessionAnswered);
+    const merged = isChapter ? qbPracticeMergedStats(p) : null;
+    const answered = merged ? merged.answered : sessionAnswered;
+    const unanswered = merged ? merged.fresh : sessionUnanswered;
+    const right = merged ? merged.right : p.correct;
+    const wrong = merged ? merged.wrong : p.wrong;
+    const acc = answered ? Math.round(right / answered * 100) : 0;
+    let wrongCards;
+    if (p.wrongIds.length) wrongCards = p.wrongIds.map(function(id, i) { const q = QB_BY_ID[id]; return q ? qbStudyCard(q, i) : ''; }).join('');
+    else if (isChapter && wrong > 0) wrongCards = '<div class="qb-empty"><b>本次没有新增错题</b><p>章节累计还有 ' + wrong + ' 道错题' + (unanswered ? '、' + unanswered + ' 道未做' : '') + '，可返回章节答题卡查看并针对性重练。</p></div>';
+    else if (unanswered) wrongCards = '<div class="qb-empty"><b>本组没有错题</b><p>还有 ' + unanswered + ' 题未做，可以在章节答题卡中继续完成。</p></div>';
+    else wrongCards = '<div class="qb-empty"><b>本组全部答对！</b><p>可以继续随机练一组，或者去模拟考试检验速度。</p></div>';
     let actions = '';
     if (isChapter) {
       actions = '<button type="button" class="btn primary" data-qb-start-chapter-detail="' + esc(p.chapter) + '">重做本章全部 ' + total + ' 题</button>'
-        + (p.wrong ? '<button type="button" class="btn ghost" data-qb-start-chapter-wrong="' + esc(p.chapter) + '">只练本章错题（' + p.wrong + '）</button>' : '')
+        + (wrong ? '<button type="button" class="btn ghost" data-qb-start-chapter-wrong="' + esc(p.chapter) + '">只练本章错题（' + wrong + '）</button>' : '')
         + (unanswered ? '<button type="button" class="btn ghost" data-qb-start-chapter-new="' + esc(p.chapter) + '">练习本章未做（' + unanswered + '）</button>' : '')
         + '<a class="btn ghost" href="#/qb/ch' + p.chapter + '">返回章节答题卡</a>';
     } else {
       actions = '<button type="button" class="btn primary" data-qb-start="random" data-count="20">再来一组 20 题</button><button type="button" class="btn ghost" data-qb-practice-exit>返回题库</button>';
     }
-    const resultSheet = qbPracticeSheetHtml(Object.assign({}, p, { idx: -1 }), false);
+    const resultSheet = qbPracticeSheetHtml(Object.assign({}, p, { idx: -1 }), false, isChapter);
+    const resultPara = isChapter
+      ? ('章节累计已答 ' + answered + ' / ' + total + ' 题：答对 ' + right + ' 题，答错 ' + wrong + ' 题，未做 ' + unanswered + ' 题。' + (sessionAnswered ? '本次新作答 ' + sessionAnswered + ' 题（答对 ' + p.correct + ' 题，答错 ' + p.wrong + ' 题）。' : '') + (p.wrong ? '本次错题已自动进入错题本，下面可以立刻对照解析，答对后会自动移出。' : (unanswered ? '未做的题在答题卡中显示为灰色，可继续练习。' : '本次没有新增错题，继续保持。')))
+      : ('已答 ' + answered + ' / ' + total + ' 题：答对 ' + right + ' 题，答错 ' + wrong + ' 题，未做 ' + unanswered + ' 题。' + (p.wrong ? '错题已自动进入错题本，下面可以立刻对照解析，答对后会自动移出。' : (unanswered ? '未做的题在答题卡中显示为灰色，可继续练习。' : '状态不错，继续保持。')));
     return '<div class="rise qb-wrap">'
       + qbPageHead('', '练习结果', p.title, isChapter ? '#/qb/ch' + p.chapter : '#/qb', isChapter ? '返回章节答题卡' : '返回题库')
-      + '<div class="qb-result-hero"><div class="qb-result-score' + (answered && acc < 60 ? ' qb-score-low' : '') + '"><b>' + p.correct + '</b><span>/ ' + total + ' 题</span></div>'
-      + '<div><h2>' + (answered ? ('正确率 ' + acc + '%' + (unanswered ? '（按已答 ' + answered + ' 题计算）' : '')) : '尚未作答') + '</h2><p>已答 ' + answered + ' / ' + total + ' 题：答对 ' + p.correct + ' 题，答错 ' + p.wrong + ' 题，未做 ' + unanswered + ' 题。' + (p.wrong ? '错题已自动进入错题本，下面可以立刻对照解析，答对后会自动移出。' : (unanswered ? '未做的题在答题卡中显示为灰色，可继续练习。' : '状态不错，继续保持。')) + '</p>'
+      + '<div class="qb-result-hero"><div class="qb-result-score' + (answered && acc < 60 ? ' qb-score-low' : '') + '"><b>' + right + '</b><span>/ ' + total + ' 题</span></div>'
+      + '<div><h2>' + (answered ? ('正确率 ' + acc + '%' + (unanswered ? '（按已答 ' + answered + ' 题计算）' : '')) : '尚未作答') + '</h2><p>' + resultPara + '</p>'
       + '<div class="qb-quick-actions">' + actions + '</div></div></div>'
-      + '<section class="qb-panel"><div class="qb-panel-head"><h2>' + (isChapter ? '章节答题卡（本次）' : '本组答题卡') + '</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>未做</span></div>'
+      + '<section class="qb-panel"><div class="qb-panel-head"><h2>' + (isChapter ? '章节答题卡（累计）' : '本组答题卡') + '</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>未做</span></div>'
       + '<div class="qb-sheet-grid qb-result-sheet-grid">' + resultSheet + '</div></section>'
       + (p.wrongIds.length ? '<div class="qb-section-title"><h2>本组错题回顾</h2></div><div class="qb-list">' + wrongCards + '</div>' : wrongCards)
       + '</div>';
   }
-  const answered = qbPracticeAnsweredCount(p);
-  const unanswered = Math.max(0, p.ids.length - answered);
-  const pct = p.ids.length ? (answered / p.ids.length * 100) : 0;
+  const stats = qbPracticeMergedStats(p);
+  const pct = stats.total ? (stats.answered / stats.total * 100) : 0;
   return '<div class="rise qb-wrap">'
-    + '<div class="qb-practice-top"><a class="qb-back" href="' + (p.chapter ? '#/qb/ch' + p.chapter : '#/qb') + '">← ' + (p.chapter ? '返回章节答题卡' : '返回题库') + '</a><div class="qb-practice-title"><b>' + esc(p.title) + '</b><span id="qb-practice-stats">答对 ' + p.correct + ' · 答错 ' + p.wrong + ' · 未做 ' + unanswered + '</span></div><button type="button" class="btn ghost small" data-qb-practice-finish>结束并看结果</button></div>'
+    + '<div class="qb-practice-top"><a class="qb-back" href="' + (p.chapter ? '#/qb/ch' + p.chapter : '#/qb') + '">← ' + (p.chapter ? '返回章节答题卡' : '返回题库') + '</a><div class="qb-practice-title"><b>' + esc(p.title) + '</b><span id="qb-practice-stats">答对 ' + stats.right + ' · 答错 ' + stats.wrong + ' · 未做 ' + stats.fresh + '</span></div><button type="button" class="btn ghost small" data-qb-practice-finish>结束并看结果</button></div>'
     + '<div class="qb-progressbar"><i id="qb-practice-bar" style="width:' + pct.toFixed(1) + '%"></i></div>'
     + '<div class="qb-swipe-tip">← 左右滑动切换上一题 / 下一题 →</div>'
     + '<div class="qb-exam-grid qb-practice-grid">'
     +   '<div id="qb-practice-card">' + qbPracticeCardHtml(p) + '</div>'
     +   '<aside class="qb-sheet-panel">'
     +     '<div class="qb-sheet-head"><b>' + (p.chapter ? '章节答题卡' : '本组答题卡') + '</b><span class="qb-sheet-legend"><i class="right"></i>对 <i class="wrong"></i>错 <i class="new"></i>未做</span></div>'
-    +     '<div class="qb-sheet-grid" id="qb-practice-sheet">' + qbPracticeSheetHtml(p) + '</div>'
-    +     '<p class="qb-sheet-tip">点击题号可跳转；已提交的题目会保留判分与解析。</p>'
-    +     '<div class="qb-sheet-actions"><button type="button" class="btn primary small" id="qb-practice-finish-btn" data-qb-practice-finish>查看结果（已答 ' + answered + ' / ' + p.ids.length + '）</button><button type="button" class="btn ghost small" data-qb-practice-exit>退出练习</button></div>'
+    +     '<div class="qb-sheet-grid" id="qb-practice-sheet">' + qbPracticeSheetHtml(p, true, !!p.chapter) + '</div>'
+    +     '<p class="qb-sheet-tip">题号右上角 ★ 表示已收藏；蓝色虚线表示已选待提交；点击题号可跳转；章节答题卡会保留此前已做的对错记录。</p>'
+    +     '<div class="qb-sheet-actions"><button type="button" class="btn primary small" id="qb-practice-finish-btn" data-qb-practice-finish>查看结果（已答 ' + stats.answered + ' / ' + stats.total + '）</button><button type="button" class="btn ghost small" data-qb-practice-exit>退出练习</button></div>'
     +   '</aside>'
     + '</div>'
     + '</div>';
@@ -5246,7 +5311,9 @@ function qbMockQuestionHtml(p) {
 function qbMockSheetHtml(p) {
   return p.ids.map(function(id, i) {
     const answered = p.answers[id] && p.answers[id].length;
-    return '<button type="button" class="qb-sheet-btn ' + (answered ? 'answered ' : '') + (i === p.idx ? 'current' : '') + '" data-qb-mock-jump="' + i + '">' + (i + 1) + '</button>';
+    const fav = qbIsFav(id);
+    const label = '第 ' + (i + 1) + ' 题' + (answered ? ' 已答' : '') + (fav ? ' · 已收藏' : '') + (i === p.idx ? '（当前题）' : '');
+    return '<button type="button" class="qb-sheet-btn ' + (answered ? 'answered ' : '') + (fav ? 'is-fav ' : '') + (i === p.idx ? 'current' : '') + '" data-qb-mock-jump="' + i + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + qbSheetStarHtml(id) + '</button>';
   }).join('');
 }
 
@@ -6322,12 +6389,18 @@ document.addEventListener('click', function(e) {
     return;
   }
   if (hit('[data-qb-practice-finish]')) {
+    const auto = qbPracticeAutoSubmitCurrent();
+    if (auto) {
+      updatePracticeDom();
+      toast('已自动提交：' + (auto === 'right' ? '回答正确' : '回答错误'));
+    }
     finishQbPractice(false);
     return;
   }
   if (hit('[data-qb-practice-next]')) {
     const p = qbUi.practice;
     if (!p || p.done) return;
+    const auto = qbPracticeAutoSubmitCurrent();
     const firstUnanswered = p.ids.findIndex(function(id) { return !p.submitted[id]; });
     if (firstUnanswered < 0) {
       p.done = true;
@@ -6336,11 +6409,12 @@ document.addEventListener('click', function(e) {
       return;
     }
     if (p.idx < p.ids.length - 1) {
+      if (auto) toast('已自动提交：' + (auto === 'right' ? '回答正确' : '回答错误'));
       qbPracticeGoTo(p.idx + 1, 1);
       return;
     }
     if (firstUnanswered !== p.idx) qbPracticeGoTo(firstUnanswered, 1);
-    toast('还有 ' + (p.ids.length - qbPracticeAnsweredCount(p)) + ' 题未做，已跳到第一道未做题');
+    toast((auto ? '已自动提交；' : '') + '还有 ' + (p.ids.length - qbPracticeAnsweredCount(p)) + ' 题未做，已跳到第一道未做题');
     return;
   }
   if (hit('[data-qb-practice-exit]')) {
