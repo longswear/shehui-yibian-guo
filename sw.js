@@ -4,7 +4,7 @@
  *  - 静态资源（manifest / 图标）：缓存优先并后台更新
  *  - 云函数 API 等跨域请求：不拦截，始终走网络（学习内容需登录鉴权，不做离线缓存）
  */
-const VERSION = 'shyx-pwa-2026-12-28-1';
+const VERSION = 'shyx-pwa-2026-12-29-1';
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('./index.html', SCOPE).href;
 const CORE = [
