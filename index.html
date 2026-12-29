@@ -1330,6 +1330,10 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .qb-feedback b{color:inherit}
 .qb-practice-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
 .qb-hint{font-size:12px;color:var(--muted)}
+.qb-practice-btns{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto}
+.qb-practice-card{touch-action:pan-y}
+#qb-mock-qhost{touch-action:pan-y}
+.qb-swipe-tip{display:none}
 
 /* 练习页 */
 .qb-practice-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -1552,6 +1556,13 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
   .qb-practice-grid{gap:10px}
   .qb-practice-grid .qb-sheet-panel{order:2;padding:11px 12px}
   .qb-practice-card{padding:12px 12px}
+  .qb-practice-foot{gap:8px}
+  .qb-practice-foot .qb-hint{flex:1 1 100%;font-size:11.5px}
+  .qb-practice-btns{width:100%;margin-left:0;flex-wrap:nowrap;gap:7px}
+  .qb-practice-btns .btn{flex:1;padding:9px 8px;font-size:13px;white-space:nowrap}
+}
+@media (hover:none){
+  .qb-swipe-tip{display:block;font-size:11px;color:var(--muted);text-align:center;margin:-3px 0 8px;letter-spacing:.02em}
 }
 @media print{
   #app-shell .topbar .topbar-right,.qb-filter,.qb-toolbar,.qb-practice-foot,.qb-sheet-panel,.admin-toolbar,#modal-root,.user-menu{display:none!important}
@@ -4469,6 +4480,59 @@ function qbChapterStats(ch) {
   return { total: list.length, right: right, wrong: wrong, fresh: fresh, answered: right + wrong };
 }
 
+/* 切题滑动动画：退出旧卡片 → 渲染新题 → 新卡片滑入 */
+let qbSlideBusy = false;
+let qbSlideTimer = null;
+function qbSlideBusyNow() { return qbSlideBusy; }
+function qbSlideSwap(host, dir, applyFn, animOpts) {
+  if (!host) { applyFn(); return; }
+  if (qbSlideBusy) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!host.animate || reduce) { applyFn(); return; }
+  qbSlideBusy = true;
+  dir = dir < 0 ? -1 : 1;
+  const outX = dir > 0 ? -42 : 42;
+  const inX = dir > 0 ? 42 : -42;
+  const fromX = animOpts && typeof animOpts.fromX === 'number' ? animOpts.fromX : 0;
+  const fromO = animOpts && typeof animOpts.fromOpacity === 'number' ? animOpts.fromOpacity : 1;
+  host.style.pointerEvents = 'none';
+  let cleaned = false, applied = false, outAnim = null;
+  const applyOnce = function() { if (applied) return; applied = true; applyFn(); };
+  const cleanup = function() {
+    if (cleaned) return;
+    cleaned = true;
+    if (qbSlideTimer) { clearTimeout(qbSlideTimer); qbSlideTimer = null; }
+    host.style.pointerEvents = '';
+    try { if (outAnim) outAnim.cancel(); } catch (e) {}
+    qbSlideBusy = false;
+  };
+  try {
+    outAnim = host.animate([
+      { transform: 'translateX(' + fromX + 'px)', opacity: fromO },
+      { transform: 'translateX(' + outX + 'px)', opacity: 0 }
+    ], { duration: fromX ? 110 : 140, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  } catch (e) { cleanup(); applyOnce(); return; }
+  outAnim.onfinish = function() {
+    if (cleaned) return;
+    if (!host.isConnected) { cleanup(); return; }
+    try { outAnim.cancel(); } catch (e) {}
+    outAnim = null;
+    applyOnce();
+    let inAnim = null;
+    try {
+      inAnim = host.animate([
+        { transform: 'translateX(' + inX + 'px)', opacity: 0 },
+        { transform: 'translateX(0px)', opacity: 1 }
+      ], { duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)' });
+    } catch (e) { cleanup(); return; }
+    qbSlideTimer = setTimeout(cleanup, 420);
+    inAnim.onfinish = cleanup;
+    inAnim.oncancel = cleanup;
+  };
+  outAnim.oncancel = cleanup;
+  qbSlideTimer = setTimeout(function() { applyOnce(); cleanup(); }, 520);
+}
+
 function qbApplyResult(q, selected, doSave) {
   const ok = qbCheckAnswer(q, selected);
   const rec = qbState.records[q.id] || { a: 0, c: 0, m: 0, ts: 0 };
@@ -4824,6 +4888,48 @@ function startQbPractice(opts) {
   window.scrollTo(0, 0);
 }
 
+function qbPracticeGoTo(idx, dir, animOpts) {
+  const p = qbUi.practice;
+  if (!p || p.done || qbSlideBusyNow()) return false;
+  idx = Math.max(0, Math.min(p.ids.length - 1, Number(idx)));
+  if (idx === p.idx) { p.idx = idx; return false; }
+  const actualDir = dir || (idx > p.idx ? 1 : -1);
+  const host = document.getElementById('qb-practice-card');
+  qbSlideSwap(host, actualDir, function() {
+    p.idx = idx;
+    updatePracticeDom();
+    if (window.scrollY > 0) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }, animOpts);
+  return true;
+}
+
+function qbPracticeMove(delta, animOpts) {
+  const p = qbUi.practice;
+  if (!p || p.done || qbSlideBusyNow()) return false;
+  if (delta > 0) {
+    if (p.idx < p.ids.length - 1) {
+      qbPracticeGoTo(p.idx + 1, 1, animOpts);
+      return true;
+    }
+    const firstUnanswered = p.ids.findIndex(function(id) { return !p.submitted[id]; });
+    if (firstUnanswered >= 0 && firstUnanswered !== p.idx) {
+      qbPracticeGoTo(firstUnanswered, 1, animOpts);
+      toast('还有未做题，已跳到第一道未做题');
+      return true;
+    }
+    toast('已经是最后一题');
+    return false;
+  }
+  if (p.idx > 0) {
+    qbPracticeGoTo(p.idx - 1, -1, animOpts);
+    return true;
+  }
+  toast('已经是第一题');
+  return false;
+}
+
 function qbPracticeCardHtml(p) {
   const q = QB_BY_ID[p.ids[p.idx]];
   if (!q) return '<div class="qb-empty"><b>题目不存在</b></div>';
@@ -4854,9 +4960,10 @@ function qbPracticeCardHtml(p) {
   let nextLabel = '下一题 →';
   if (allDone) nextLabel = '查看本组结果 →';
   else if (isLast) nextLabel = '去完成未做题 →';
+  const prevBtn = '<button type="button" class="btn ghost" data-qb-practice-prev' + (p.idx <= 0 ? ' disabled' : '') + '>← 上一题</button>';
   const actions = submitted
-    ? '<div class="qb-practice-foot"><span class="qb-hint">' + (allDone ? '全部题目已作答，可以查看本组成绩与答题卡' : (isLast ? '还有题目未做，点击后会跳到第一道未做题' : '看完解析后继续下一题')) + '</span><button type="button" class="btn primary" data-qb-practice-next>' + nextLabel + '</button></div>'
-    : '<div class="qb-practice-foot"><span class="qb-hint">' + (multi ? 'X 型题：选出所有正确选项后提交（少选、错选均不得分）' : '单选题：选择最恰当的一项后提交') + '</span><button type="button" class="btn primary" data-qb-practice-submit' + (sel.length ? '' : ' disabled') + '>提交答案</button></div>';
+    ? '<div class="qb-practice-foot"><span class="qb-hint">' + (allDone ? '全部题目已作答，可以查看本组成绩与答题卡' : (isLast ? '还有题目未做，点击后会跳到第一道未做题' : '看完解析后继续下一题')) + '</span><div class="qb-practice-btns">' + prevBtn + '<button type="button" class="btn primary" data-qb-practice-next>' + nextLabel + '</button></div></div>'
+    : '<div class="qb-practice-foot"><span class="qb-hint">' + (multi ? 'X 型题：选出所有正确选项后提交（少选、错选均不得分）' : '单选题：选择最恰当的一项后提交') + '</span><div class="qb-practice-btns">' + prevBtn + '<button type="button" class="btn primary" data-qb-practice-submit' + (sel.length ? '' : ' disabled') + '>提交答案</button></div></div>';
   return '<article class="qb-card qb-practice-card">'
     + '<div class="qb-card-top"><div class="qb-meta"><span class="qb-badge">' + esc(qbTypeName(q)) + '</span><span>第' + q.chapter + '章 ' + esc(q.chapterName || '') + '</span></div>'
     + '<div class="qb-practice-card-tools"><div class="qb-card-tools">'
@@ -4943,6 +5050,7 @@ function renderQbPractice() {
   return '<div class="rise qb-wrap">'
     + '<div class="qb-practice-top"><a class="qb-back" href="' + (p.chapter ? '#/qb/ch' + p.chapter : '#/qb') + '">← ' + (p.chapter ? '返回章节答题卡' : '返回题库') + '</a><div class="qb-practice-title"><b>' + esc(p.title) + '</b><span id="qb-practice-stats">答对 ' + p.correct + ' · 答错 ' + p.wrong + ' · 未做 ' + unanswered + '</span></div><button type="button" class="btn ghost small" data-qb-practice-finish>结束并看结果</button></div>'
     + '<div class="qb-progressbar"><i id="qb-practice-bar" style="width:' + pct.toFixed(1) + '%"></i></div>'
+    + '<div class="qb-swipe-tip">← 左右滑动切换上一题 / 下一题 →</div>'
     + '<div class="qb-exam-grid qb-practice-grid">'
     +   '<div id="qb-practice-card">' + qbPracticeCardHtml(p) + '</div>'
     +   '<aside class="qb-sheet-panel">'
@@ -5196,7 +5304,7 @@ function qbMockHubView() {
 
 function qbMockRoomView(p) {
   return '<div class="rise qb-wrap">'
-    + '<div class="qb-exam-top"><div><a class="qb-back" href="#/qb">← 返回题库（答题进度自动保存）</a><h1>模拟考试 · ' + esc(p.scope === 'all' ? '综合卷' : p.scope + ' 专项') + '</h1><p>答题进度：<b id="qb-mock-answered">已答 ' + qbMockAnsweredCount(p) + ' / ' + p.ids.length + '</b> 题 · 共 ' + p.ids.length + ' 题 · 限时 ' + p.durationMin + ' 分钟</p></div>'
+    + '<div class="qb-exam-top"><div><a class="qb-back" href="#/qb">← 返回题库（答题进度自动保存）</a><h1>模拟考试 · ' + esc(p.scope === 'all' ? '综合卷' : p.scope + ' 专项') + '</h1><p>答题进度：<b id="qb-mock-answered">已答 ' + qbMockAnsweredCount(p) + ' / ' + p.ids.length + '</b> 题 · 共 ' + p.ids.length + ' 题 · 限时 ' + p.durationMin + ' 分钟 · 左右滑动切换题目</p></div>'
     + '<div class="qb-exam-timer-box"><small>剩余时间</small><b id="qb-mock-timer">' + qbFmtClock(qbMockRemaining(p)) + '</b></div></div>'
     + '<div class="qb-exam-grid"><div id="qb-mock-qhost">' + qbMockQuestionHtml(p) + '</div>'
     + '<aside class="qb-sheet-panel"><div class="qb-sheet-head"><b>答题卡</b><span class="qb-sub">蓝底＝已答</span></div><div class="qb-sheet-grid" id="qb-mock-sheet">' + qbMockSheetHtml(p) + '</div>'
@@ -5278,21 +5386,42 @@ function qbMockPick(i) {
   saveQbState();
   updateMockRoomDom();
 }
-function qbMockNav(delta) {
+function qbMockGoTo(i, dir, animOpts) {
   const p = qbState.activePaper;
-  if (!p) return;
-  p.idx = Math.max(0, Math.min(p.ids.length - 1, p.idx + delta));
-  saveQbState();
-  updateMockRoomDom();
+  if (!p || qbSlideBusyNow()) return false;
+  const n = Math.max(0, Math.min(p.ids.length - 1, Number(i)));
+  if (isNaN(n) || n === p.idx) return false;
+  const actualDir = dir || (n > p.idx ? 1 : -1);
+  const host = document.getElementById('qb-mock-qhost');
+  qbSlideSwap(host, actualDir, function() {
+    const cur = qbState.activePaper;
+    if (!cur) return;
+    cur.idx = n;
+    saveQbState();
+    updateMockRoomDom();
+    if (window.scrollY > 0) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }, animOpts);
+  return true;
+}
+function qbMockMove(delta, animOpts) {
+  const p = qbState.activePaper;
+  if (!p || qbMockResult || qbSlideBusyNow()) return false;
+  const target = p.idx + delta;
+  if (target < 0) { toast('已经是第一题'); return false; }
+  if (target >= p.ids.length) { toast('已经是最后一题'); return false; }
+  return qbMockGoTo(target, delta, animOpts);
+}
+function qbMockNav(delta) {
+  qbMockMove(delta);
 }
 function qbMockJump(i) {
   const p = qbState.activePaper;
   if (!p) return;
   const n = Number(i);
   if (isNaN(n) || n < 0 || n >= p.ids.length) return;
-  p.idx = n;
-  saveQbState();
-  updateMockRoomDom();
+  qbMockGoTo(n, n > p.idx ? 1 : -1);
 }
 
 /* ---- 05_profile_admin.js ---- */
@@ -5701,6 +5830,50 @@ function rerenderKeepScroll() {
   window.scrollTo(0, y);
 }
 
+/* ---------------- 左右滑动切题 ---------------- */
+let qbSwipeState = null;
+let qbSwipeBlockClickUntil = 0;
+
+function qbSwipeTargetCtx(target) {
+  if (!smReady || !target || !target.closest) return null;
+  if (currentRoute.name === 'qb' && currentRoute.arg === 'practice') {
+    const p = qbUi.practice;
+    if (!p || p.done) return null;
+    if (!target.closest('#qb-practice-card')) return null;
+    const host = document.getElementById('qb-practice-card');
+    if (!host) return null;
+    return { host: host, move: qbPracticeMove };
+  }
+  if (currentRoute.name === 'qb' && currentRoute.arg === 'mock') {
+    const p = qbState.activePaper;
+    if (!p || qbMockResult) return null;
+    if (!target.closest('#qb-mock-qhost')) return null;
+    const host = document.getElementById('qb-mock-qhost');
+    if (!host) return null;
+    return { host: host, move: qbMockMove };
+  }
+  return null;
+}
+
+function qbSwipeResetHost(host) {
+  if (!host) return;
+  host.style.transition = '';
+  host.style.transform = '';
+  host.style.opacity = '';
+  host.style.willChange = '';
+  host.style.pointerEvents = '';
+}
+
+function qbSwipeSnapBack(host, fromX, fromO) {
+  if (!host || !host.animate || !fromX) return;
+  try {
+    host.animate([
+      { transform: 'translateX(' + fromX + 'px)', opacity: fromO },
+      { transform: 'translateX(0px)', opacity: 1 }
+    ], { duration: 180, easing: 'cubic-bezier(.22,.8,.3,1)' });
+  } catch (e) {}
+}
+
 /* ---------------- 侧栏 ---------------- */
 function buildSidebar() {
   let html = '<div class="nav-group"><div class="nav-group-title">开始</div>'
@@ -5940,6 +6113,10 @@ document.addEventListener('click', function(e) {
   if (!smReady) return;
   const t = e.target;
   const hit = function(sel) { return t.closest(sel); };
+  if (t.closest && t.closest('#qb-practice-card, #qb-mock-qhost') && (qbSlideBusyNow() || Date.now() < qbSwipeBlockClickUntil)) {
+    e.preventDefault();
+    return;
+  }
 
   /* —— 个人中心 —— */
   if (hit('[data-profile-sync]')) { doManualSync(); return; }
@@ -6061,9 +6238,13 @@ document.addEventListener('click', function(e) {
     const cur = qbUi.practice;
     const curFull = cur && !cur.done && String(cur.chapter) === String(ch) && cur.ids.length === fullList.length;
     if (curFull) {
-      cur.idx = Math.max(0, Math.min(cur.ids.length - 1, idx));
-      if (location.hash === '#/qb/practice') { updatePracticeDom(); window.scrollTo(0, 0); }
-      else go('#/qb/practice');
+      const target = Math.max(0, Math.min(cur.ids.length - 1, idx));
+      if (location.hash === '#/qb/practice') {
+        if (!qbPracticeGoTo(target, target > cur.idx ? 1 : -1)) { cur.idx = target; updatePracticeDom(); window.scrollTo(0, 0); }
+      } else {
+        cur.idx = target;
+        go('#/qb/practice');
+      }
     } else {
       startQbPractice({ mode: 'chapter', chapter: ch, startIdx: idx });
     }
@@ -6128,10 +6309,16 @@ document.addEventListener('click', function(e) {
   if (practiceJump) {
     const p = qbUi.practice;
     if (!p || p.done) return;
-    const idx = Number(practiceJump.getAttribute('data-qb-practice-jump'));
-    p.idx = Math.max(0, Math.min(p.ids.length - 1, idx || 0));
+    const idx = Math.max(0, Math.min(p.ids.length - 1, Number(practiceJump.getAttribute('data-qb-practice-jump')) || 0));
+    if (idx === p.idx) return;
+    if (location.hash === '#/qb/practice' && qbPracticeGoTo(idx, idx > p.idx ? 1 : -1)) return;
+    p.idx = idx;
     updatePracticeDom();
     window.scrollTo(0, 0);
+    return;
+  }
+  if (hit('[data-qb-practice-prev]')) {
+    qbPracticeMove(-1);
     return;
   }
   if (hit('[data-qb-practice-finish]')) {
@@ -6148,13 +6335,12 @@ document.addEventListener('click', function(e) {
       window.scrollTo(0, 0);
       return;
     }
-    if (p.idx < p.ids.length - 1) p.idx += 1;
-    else {
-      p.idx = firstUnanswered;
-      toast('还有 ' + (p.ids.length - qbPracticeAnsweredCount(p)) + ' 题未做，已跳到第一道未做题');
+    if (p.idx < p.ids.length - 1) {
+      qbPracticeGoTo(p.idx + 1, 1);
+      return;
     }
-    updatePracticeDom();
-    window.scrollTo(0, 0);
+    if (firstUnanswered !== p.idx) qbPracticeGoTo(firstUnanswered, 1);
+    toast('还有 ' + (p.ids.length - qbPracticeAnsweredCount(p)) + ' 题未做，已跳到第一道未做题');
     return;
   }
   if (hit('[data-qb-practice-exit]')) {
@@ -6209,10 +6395,10 @@ document.addEventListener('click', function(e) {
   }
   const mpick = hit('[data-qb-mock-pick]');
   if (mpick) { qbMockPick(Number(mpick.getAttribute('data-qb-mock-pick'))); return; }
-  if (hit('[data-qb-mock-prev]')) { qbMockNav(-1); window.scrollTo(0, 0); return; }
-  if (hit('[data-qb-mock-next]')) { qbMockNav(1); window.scrollTo(0, 0); return; }
+  if (hit('[data-qb-mock-prev]')) { qbMockNav(-1); return; }
+  if (hit('[data-qb-mock-next]')) { qbMockNav(1); return; }
   const jump = hit('[data-qb-mock-jump]');
-  if (jump) { qbMockJump(Number(jump.getAttribute('data-qb-mock-jump'))); window.scrollTo(0, 0); return; }
+  if (jump) { qbMockJump(Number(jump.getAttribute('data-qb-mock-jump'))); return; }
   if (hit('[data-qb-mock-submit]')) { submitQbMock(false); return; }
   if (hit('[data-qb-mock-abandon]')) {
     if (!qbState.activePaper) return;
@@ -6250,12 +6436,94 @@ document.addEventListener('change', function(e) {
 document.addEventListener('keydown', function(e) {
   if (!smReady) return;
   if (e.key === 'Escape' && ADMIN_MODAL) { closeModal(); return; }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+    const tg = e.target;
+    if (tg && tg.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+    if (tg && tg.isContentEditable) return;
+    const delta = e.key === 'ArrowRight' ? 1 : -1;
+    if (currentRoute.name === 'qb' && currentRoute.arg === 'practice') {
+      if (qbUi.practice && !qbUi.practice.done) { e.preventDefault(); qbPracticeMove(delta); }
+      return;
+    }
+    if (currentRoute.name === 'qb' && currentRoute.arg === 'mock') {
+      if (qbState.activePaper && !qbMockResult) { e.preventDefault(); qbMockMove(delta); }
+      return;
+    }
+    return;
+  }
   if (e.key !== 'Enter') return;
   const id = e.target && e.target.id;
   if (id === 'qb-study-q') { const inp = document.getElementById('qb-study-q'); qbUi.study.q = inp ? inp.value : ''; qbUi.study.limit = 40; render(); }
   else if (id === 'qb-subj-q') { const inp = document.getElementById('qb-subj-q'); qbUi.subj.q = inp ? inp.value : ''; qbUi.subj.limit = 30; render(); }
   else if (id === 'admin-search') { ADMIN.search = e.target.value; render(); }
 });
+
+/* ---------------- 事件：左右滑动切换题目 ---------------- */
+document.addEventListener('touchstart', function(e) {
+  if (qbSwipeState) { qbSwipeResetHost(qbSwipeState.host); qbSwipeState = null; }
+  if (!e.touches || e.touches.length !== 1) return;
+  const tg = e.target;
+  if (tg && tg.closest && tg.closest('input, textarea, select')) return;
+  if (qbSlideBusyNow()) return;
+  const ctx = qbSwipeTargetCtx(tg);
+  if (!ctx) return;
+  const t0 = e.touches[0];
+  qbSwipeState = { host: ctx.host, move: ctx.move, x0: t0.clientX, y0: t0.clientY, dx: 0, dy: 0, axis: '', t: Date.now(), active: true };
+}, { passive: true });
+
+document.addEventListener('touchmove', function(e) {
+  const s = qbSwipeState;
+  if (!s || !s.active) return;
+  if (!e.touches || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const dx = t.clientX - s.x0;
+  const dy = t.clientY - s.y0;
+  if (!s.axis) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    s.axis = Math.abs(dx) >= Math.abs(dy) * 1.1 ? 'x' : 'y';
+    if (s.axis === 'x') s.host.style.willChange = 'transform';
+  }
+  if (s.axis === 'y') return;
+  if (e.cancelable) e.preventDefault();
+  s.dx = dx; s.dy = dy;
+  if (qbSlideBusyNow()) return;
+  let off = dx * 0.38;
+  if (off > 92) off = 92;
+  if (off < -92) off = -92;
+  s.host.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
+  s.host.style.opacity = String(1 - Math.min(Math.abs(dx) / 420, 0.10)).slice(0, 5);
+}, { passive: false });
+
+document.addEventListener('touchend', function(e) {
+  const s = qbSwipeState;
+  if (!s) return;
+  qbSwipeState = null;
+  if (!s.active || s.axis !== 'x') { qbSwipeResetHost(s.host); return; }
+  const dx = s.dx, dy = s.dy;
+  const dur = Date.now() - s.t;
+  let curOff = dx * 0.38;
+  if (curOff > 92) curOff = 92;
+  if (curOff < -92) curOff = -92;
+  const fromO = 1 - Math.min(Math.abs(dx) / 420, 0.10);
+  const dir = dx < 0 ? 1 : -1;
+  const ok = Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.1 && dur < 900;
+  qbSwipeResetHost(s.host);
+  if (ok) {
+    qbSwipeBlockClickUntil = Date.now() + 420;
+    const moved = s.move(dir, { fromX: curOff, fromOpacity: fromO, drag: true });
+    if (!moved) qbSwipeSnapBack(s.host, curOff, fromO);
+  } else if (Math.abs(dx) > 6) {
+    qbSwipeBlockClickUntil = Date.now() + 140;
+    qbSwipeSnapBack(s.host, curOff, fromO);
+  }
+}, { passive: true });
+
+document.addEventListener('touchcancel', function() {
+  const s = qbSwipeState;
+  if (!s) return;
+  qbSwipeState = null;
+  qbSwipeResetHost(s.host);
+}, { passive: true });
 
 /* ---------------- 启动 ---------------- */
 bootCloud();
