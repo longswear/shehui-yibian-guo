@@ -1424,7 +1424,9 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .qb-chapter-more{font-size:12px;font-weight:700;color:var(--pine);margin-top:auto}
 .qb-chapter-sheet-panel{margin:10px 0 14px}
 .qb-chapter-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none;gap:6px}
-.qb-chapter-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.qb-chapter-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.qb-chapter-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qb-chapter-stats .qb-stat b{font-size:23px}
 .qb-result-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none;gap:6px}
 
 /* 个人中心 */
@@ -1525,11 +1527,31 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 }
 @media (max-width:940px){
   .qb-chapter-sheet-grid,.qb-result-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none}
+  /* 做题时先显示题目，答题卡放到题目下方，避免手机端先滑过整张答题卡 */
+  .qb-practice-grid .qb-sheet-panel{order:2;position:static}
 }
 @media (max-width:760px){
   .qb-chapter-sheet-grid,.qb-result-sheet-grid{grid-template-columns:repeat(8,1fr)}
   .qb-chapter-list{grid-template-columns:1fr}
-  .qb-chapter-actions .btn{flex:1 1 100%;text-align:center}
+  .qb-chapter-actions{gap:7px}
+  .qb-chapter-actions .btn{flex:1 1 calc(50% - 4px);text-align:center;padding:9px 10px;font-size:13px}
+  .qb-chapter-actions .btn.primary{flex-basis:100%}
+  .qb-chapter-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+  .qb-chapter-stats .qb-stat{padding:10px 9px}
+  .qb-chapter-stats .qb-stat b{font-size:20px;margin:1px 0}
+  .qb-chapter-stats .qb-stat small{font-size:10.5px}
+  .qb-chapter-stats .qb-stat span{font-size:10.5px;line-height:1.4}
+  /* 手机端练习页：标题区更紧凑，题目首屏可见 */
+  .qb-practice-top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"back action" "title title";gap:5px 8px;align-items:center;margin-bottom:8px}
+  .qb-practice-top .qb-back{grid-area:back;margin:0;font-size:12px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qb-practice-title{grid-area:title;display:block;min-width:0}
+  .qb-practice-title b{display:block;font-size:14.5px;line-height:1.45;text-align:left}
+  .qb-practice-title span{display:inline-block;margin-top:2px;font-size:11.5px}
+  .qb-practice-top > .btn{grid-area:action;padding:6px 10px;font-size:12px;white-space:nowrap}
+  .qb-progressbar{margin-bottom:9px}
+  .qb-practice-grid{gap:10px}
+  .qb-practice-grid .qb-sheet-panel{order:2;padding:11px 12px}
+  .qb-practice-card{padding:12px 12px}
 }
 @media print{
   #app-shell .topbar .topbar-right,.qb-filter,.qb-toolbar,.qb-practice-foot,.qb-sheet-panel,.admin-toolbar,#modal-root,.user-menu{display:none!important}
@@ -4723,26 +4745,23 @@ function renderQbChapter(ch) {
     +   '<a class="qb-back" href="#/qb/chapters">← 返回按章练习</a>'
     +   '<span class="eyebrow">CHAPTER ' + c.no + '</span>'
     +   '<h1>第 ' + c.no + ' 章 · ' + esc(c.name || '') + '</h1>'
-    +   '<p>本章共 <b>' + st.total + '</b> 道选择题。章节练习会按顺序展示本章全部题目，不再抽 20 题；每答一题都会同步更新下方答题卡和云端记录。</p>'
+    +   '<p>本章共 <b>' + st.total + '</b> 道选择题，按顺序展示本章全部题目；每答一题都会同步更新下方答题卡和云端记录。</p>'
     + '</div></div>'
-    + '<div class="qb-stats">'
-    +   '<div class="qb-stat"><small>本章题量</small><b>' + st.total + '</b><span>全部题目一起练</span></div>'
-    +   '<div class="qb-stat"><small>已做</small><b>' + st.answered + '</b><span>答对 ' + st.right + ' · 答错 ' + st.wrong + '</span></div>'
-    +   '<div class="qb-stat"><small>答对</small><b style="color:#1c6b45">' + st.right + '</b><span>最近一次答对</span></div>'
-    +   '<div class="qb-stat"><small>答错</small><b style="color:#9b2c1c">' + st.wrong + '</b><span>最近一次答错</span></div>'
-    +   '<div class="qb-stat"><small>没做过</small><b>' + st.fresh + '</b><span>还没留下作答记录</span></div>'
-    + '</div>'
-    + '<section class="qb-panel qb-chapter-sheet-panel">'
-    +   '<div class="qb-panel-head"><h2>章节答题卡</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>没做过</span></div>'
-    +   '<p class="qb-sub">根据你的学习记录生成：绿色=最近一次答对，红色=最近一次答错，灰色=没做过。点击任意题号可从该题开始全章练习。</p>'
-    +   '<div class="qb-sheet-grid qb-chapter-sheet-grid">' + qbChapterSheetHtml(ch) + '</div>'
-    + '</section>'
     + '<div class="qb-chapter-actions">'
     +   '<button type="button" class="btn primary" data-qb-start-chapter-detail="' + esc(ch) + '">开始全章练习（全部 ' + st.total + ' 题）</button>'
     +   '<button type="button" class="btn ghost" data-qb-start-chapter-wrong="' + esc(ch) + '"' + (st.wrong ? '' : ' disabled') + '>只练本章错题（' + st.wrong + '）</button>'
     +   '<button type="button" class="btn ghost" data-qb-start-chapter-new="' + esc(ch) + '"' + (st.fresh ? '' : ' disabled') + '>只练本章未做题（' + st.fresh + '）</button>'
-    +   '<a class="btn ghost" href="#/qb/chapters">返回章节列表</a>'
     + '</div>'
+    + '<div class="qb-stats qb-chapter-stats">'
+    +   '<div class="qb-stat"><small>本章题量</small><b>' + st.total + '</b><span>全部题目一起练</span></div>'
+    +   '<div class="qb-stat"><small>已做</small><b>' + st.answered + '</b><span>答对 ' + st.right + ' · 答错 ' + st.wrong + '</span></div>'
+    +   '<div class="qb-stat"><small>没做过</small><b>' + st.fresh + '</b><span>按答题卡逐题清空</span></div>'
+    + '</div>'
+    + '<section class="qb-panel qb-chapter-sheet-panel">'
+    +   '<div class="qb-panel-head"><h2>章节答题卡</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>没做过</span></div>'
+    +   '<p class="qb-sub">绿色=最近一次答对，红色=最近一次答错，灰色=没做过。点击任意题号可从该题开始全章练习。</p>'
+    +   '<div class="qb-sheet-grid qb-chapter-sheet-grid">' + qbChapterSheetHtml(ch) + '</div>'
+    + '</section>'
     + '</div>';
 }
 
