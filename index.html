@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d4a40">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="社会医学一遍过">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>社会医学一遍过 · 讲义 + 题库 + 模考</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230d4a40'/%3E%3Crect%20x='8'%20y='8'%20width='48'%20height='48'%20rx='10'%20fill='%23d65f3c'/%3E%3Cpath%20d='M20%2032h24M32%2020v24'%20stroke='%23fff8ec'%20stroke-width='6'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -611,9 +605,6 @@ table.tbl td b{color:var(--ink)}
 .search-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:11px;transition:.15s}
 .search-item:hover,.search-item.is-focus{background:var(--pine-mist)}
 .search-type{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--terra-2);background:var(--terra-soft);border-radius:6px;padding:2px 7px;margin-top:2px;line-height:1.5}
-.search-type.t-qb{color:#1e6557;background:var(--pine-mist)}
-.search-type.t-subj{color:#2f6f8f;background:var(--blue-soft)}
-.qb-card.is-focus{outline:3px solid rgba(214,95,60,.35);outline-offset:2px;border-color:var(--terra)}
 .search-item-body{min-width:0}
 .search-item-body b{display:block;font-family:var(--serif);font-size:14.5px;color:var(--ink);line-height:1.45}
 .search-item-body p{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1188,8 +1179,7 @@ details.more-extra > summary {
 #progress-io-box{display:none!important}
 
 /* ---------- 顶栏右侧 ---------- */
-.topbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap}
-.topbar-right>*{flex-shrink:0}
+.topbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .sync-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .sync-dot{width:7px;height:7px;border-radius:50%;background:#b9b2a2;flex:0 0 7px}
 .sync-dot.synced{background:#2f9e6b}
@@ -1226,17 +1216,12 @@ details.more-extra > summary {
 .auth-pass{position:relative}
 .auth-pass input{padding-right:58px}
 .auth-pass button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--pine-mist);color:var(--pine);font-size:12px;border-radius:8px;padding:5px 10px;cursor:pointer}
-#login-form input,#register-panel input,.modal-field input,.modal-field select,.qb-searchbox input,.profile-actions input{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:.2s}
-#login-form input:focus,#register-panel input:focus,.modal-field input:focus,.modal-field select:focus,.qb-searchbox input:focus{border-color:var(--pine-3);box-shadow:0 0 0 3px rgba(60,127,111,.16)}
-#login-error,.auth-error{margin:12px 0 0;background:#fff1ef;border:1px solid #f2c4bc;color:#9b2c1c;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.6;word-break:break-word}
-#login-submit,#reg-verify-btn,#reg-submit{width:100%;margin-top:16px;padding:12px 18px;font-size:14.5px;border:0;border-radius:99px;background:var(--pine);color:#fbf8ee;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(13,74,64,.25)}
-#login-submit:hover,#reg-verify-btn:hover,#reg-submit:hover{background:var(--pine-2)}
-#login-submit:disabled,#reg-verify-btn:disabled,#reg-submit:disabled{opacity:.6;cursor:wait}
-.auth-switch{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
-.auth-switch button{border:0;background:none;color:var(--pine);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 6px;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
-.auth-switch button:hover{color:var(--terra)}
-.reg-ok{margin:2px 0 4px;background:#eef7f2;border:1px solid #bfdccb;color:#1f5c46;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.6}
-.auth-hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+#login-form input,.modal-field input,.modal-field select,.qb-searchbox input,.profile-actions input{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:.2s}
+#login-form input:focus,.modal-field input:focus,.modal-field select:focus,.qb-searchbox input:focus{border-color:var(--pine-3);box-shadow:0 0 0 3px rgba(60,127,111,.16)}
+#login-error{margin:12px 0 0;background:#fff1ef;border:1px solid #f2c4bc;color:#9b2c1c;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.6}
+#login-submit{width:100%;margin-top:16px;padding:12px 18px;font-size:14.5px;border:0;border-radius:99px;background:var(--pine);color:#fbf8ee;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(13,74,64,.25)}
+#login-submit:hover{background:var(--pine-2)}
+#login-submit:disabled{opacity:.6;cursor:wait}
 .auth-foot{margin:14px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 #boot-loading{position:fixed;inset:0;z-index:500;background:rgba(12,68,59,.92);color:#f6f1e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 #boot-loading p{font-size:14px;margin:0;letter-spacing:.04em}
@@ -1411,6 +1396,37 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .qb-sheet-actions .btn{width:100%}
 .qb-review-card .qb-options{margin:8px 0 4px}
 
+/* 按章练习 / 章节答题卡 */
+.qb-sheet-btn.right{background:#e9f6ef;border-color:#2f9e6b;color:#1c6b45;font-weight:700}
+.qb-sheet-btn.wrong{background:#fff1ef;border-color:#c0392b;color:#9b2c1c;font-weight:700}
+.qb-sheet-btn.new{background:#f4f1e9;border-color:var(--line);color:var(--muted)}
+.qb-sheet-btn:disabled{opacity:1;cursor:default}
+.qb-sheet-legend{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.qb-sheet-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-left:4px}
+.qb-sheet-legend i:first-child{margin-left:0}
+.qb-sheet-legend i.right{background:#2f9e6b}
+.qb-sheet-legend i.wrong{background:#c0392b}
+.qb-sheet-legend i.new{background:#d8d2c4}
+.qb-sheet-tip{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.qb-practice-card-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.qb-chapter-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:4px 0 16px}
+.qb-chapter-card{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-sm);transition:.18s;color:var(--ink)}
+.qb-chapter-card:hover{transform:translateY(-2px);border-color:var(--pine-3);color:var(--ink);box-shadow:0 14px 30px rgba(28,43,39,.08)}
+.qb-chapter-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.qb-chapter-head b{font-family:var(--serif);font-size:16px;color:var(--pine)}
+.qb-chapter-head span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qb-chapter-name{font-size:14px;font-weight:700;line-height:1.5;margin:0;color:var(--ink)}
+.qb-chapter-stats{display:flex;gap:6px;flex-wrap:wrap}
+.qb-ch-pill{border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;border:1px solid transparent}
+.qb-ch-pill.right{background:#e9f6ef;color:#1c6b45;border-color:#b9e0c8}
+.qb-ch-pill.wrong{background:#fff1ef;color:#9b2c1c;border-color:#f2c4bc}
+.qb-ch-pill.new{background:#f4f1e9;color:var(--muted);border-color:var(--line)}
+.qb-chapter-more{font-size:12px;font-weight:700;color:var(--pine);margin-top:auto}
+.qb-chapter-sheet-panel{margin:10px 0 14px}
+.qb-chapter-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none;gap:6px}
+.qb-chapter-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.qb-result-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none;gap:6px}
+
 /* 个人中心 */
 .profile-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);margin:12px 0 18px}
 .profile-id{display:flex;align-items:center;gap:12px;min-width:220px}
@@ -1424,14 +1440,6 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
 .profile-notes li{margin:4px 0}
 
 /* 管理后台 */
-.admin-card-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
-.admin-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.admin-card-head h2{font-size:17px;color:var(--pine);margin:0 0 3px}
-.admin-card-result{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 2px;padding:11px 13px;background:#f3f8f4;border:1px dashed var(--pine-3);border-radius:12px}
-.admin-card-label{font-size:12px;color:var(--pill);font-weight:700;flex-basis:100%}
-.admin-card-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(16px,3.4vw,22px);font-weight:800;letter-spacing:.06em;color:var(--pine);user-select:all;word-break:break-all}
-.admin-card-copied{font-size:12px;color:var(--pine);font-weight:700}
-.admin-card-notice{font-size:12.5px;color:#9b2c1c;margin:8px 0 0}
 .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
 .admin-toolbar .qb-searchbox{max-width:420px}
 .admin-toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
@@ -1506,25 +1514,22 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
   .qb-sheet-grid{grid-template-columns:repeat(8,1fr)}
   .qb-practice-foot .btn{flex:1}
   .profile-card{flex-direction:column;align-items:flex-start}
+  .top-search-btn{display:none}
   .admin-toolbar .qb-searchbox{max-width:none}
   .modal-box{padding:16px 14px 12px;max-height:90vh}
 }
-@media (max-width:760px){
-  .topbar{padding:8px 12px;gap:6px}
-  .topbar-right{gap:6px;min-width:0}
-  .breadcrumb{font-size:11.5px}
-  .mobile-menu-btn{width:34px;height:34px;font-size:18px}
+@media (max-width:420px){
+  .qb-stats{grid-template-columns:1fr 1fr}
   .sync-chip{display:none}
-  .top-search-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px;border-radius:10px;flex:0 0 34px;font-size:18px;line-height:1}
-  .top-search-btn span,.top-search-btn kbd{display:none}
-  .user-btn{padding:3px;max-width:none;flex:0 0 auto;gap:0}
-  #user-name{display:none}
-  .user-avatar{width:28px;height:28px;flex:0 0 28px}
-  .user-menu{right:10px;top:52px}
+  .user-btn span#user-name{display:none}
 }
-@media (max-width:360px){
-  .breadcrumb{font-size:10.5px}
-  .topbar{padding:8px 9px;gap:5px}
+@media (max-width:940px){
+  .qb-chapter-sheet-grid,.qb-result-sheet-grid{grid-template-columns:repeat(10,1fr);max-height:none}
+}
+@media (max-width:760px){
+  .qb-chapter-sheet-grid,.qb-result-sheet-grid{grid-template-columns:repeat(8,1fr)}
+  .qb-chapter-list{grid-template-columns:1fr}
+  .qb-chapter-actions .btn{flex:1 1 100%;text-align:center}
 }
 @media print{
   #app-shell .topbar .topbar-right,.qb-filter,.qb-toolbar,.qb-practice-foot,.qb-sheet-panel,.admin-toolbar,#modal-root,.user-menu{display:none!important}
@@ -1540,8 +1545,8 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
       <span class="brand-seal">社医</span>
       <span><b>社会医学一遍过</b><small>YIBIAN GUO · STUDY ATLAS</small></span>
     </div>
-    <h1 id="auth-title">账号登录</h1>
-    <p class="auth-sub" id="auth-sub">登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。</p>
+    <h1>账号登录</h1>
+    <p class="auth-sub">登录后可使用学习讲义、1236 道选择题、179 道主观题、模拟考试与云端学习档案。普通学习账号由管理员开通。</p>
     <form id="login-form" autocomplete="off" novalidate>
       <label class="auth-field"><span>账号</span>
         <input id="login-user" type="text" inputmode="latin" autocapitalize="none" autocomplete="username" placeholder="请输入账号" aria-label="账号">
@@ -1554,37 +1559,8 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
       </label>
       <div id="login-error" hidden role="alert"></div>
       <button type="submit" id="login-submit">进入学习 →</button>
-      <p class="auth-switch">已有卡密？<button type="button" id="auth-to-register">注册新账号</button></p>
     </form>
-
-    <div id="register-panel" hidden>
-      <div id="reg-step1">
-        <label class="auth-field"><span>注册卡密</span>
-          <input id="reg-card" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="SM-XXXX-XXXX-XXXX" aria-label="注册卡密">
-        </label>
-        <p class="auth-hint">卡密由管理员生成，一张卡密只能注册 1 个账号，注册成功后自动失效。</p>
-        <div id="reg-error1" class="auth-error" hidden role="alert"></div>
-        <button type="button" id="reg-verify-btn">验证卡密 →</button>
-        <p class="auth-switch"><button type="button" id="auth-to-login">← 返回登录</button></p>
-      </div>
-      <div id="reg-step2" hidden>
-        <div class="reg-ok">✓ 卡密有效，请设置你的学习账号</div>
-        <label class="auth-field"><span>账号</span>
-          <input id="reg-user" type="text" inputmode="latin" autocapitalize="none" autocomplete="username" placeholder="2—24 位小写字母、数字、- 或 _" aria-label="新账号">
-        </label>
-        <label class="auth-field"><span>密码</span>
-          <input id="reg-pass" type="password" autocomplete="new-password" placeholder="6—64 位，请牢记" aria-label="新密码">
-        </label>
-        <label class="auth-field"><span>确认密码</span>
-          <input id="reg-pass2" type="password" autocomplete="new-password" placeholder="再输入一次密码" aria-label="确认密码">
-        </label>
-        <div id="reg-error2" class="auth-error" hidden role="alert"></div>
-        <button type="button" id="reg-submit">创建账号并登录 →</button>
-        <p class="auth-switch"><button type="button" id="auth-to-login2">← 返回登录</button></p>
-      </div>
-    </div>
-
-    <p class="auth-foot">普通账号可由管理员开通，或凭卡密自助注册 · 学习进度自动保存到云端<br>忘记密码请联系管理员重置</p>
+    <p class="auth-foot">账号由管理员统一开通 · 学习进度自动保存到云端<br>忘记密码请联系管理员重置</p>
   </div>
 </div>
 
@@ -1636,7 +1612,6 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
     <a href="#/profile" role="menuitem">个人中心 / 学习档案</a>
     <a href="#/qb" role="menuitem">题库训练</a>
     <a href="#/admin" role="menuitem" id="menu-admin-link" hidden>管理员后台</a>
-    <button type="button" class="menu-item" id="menu-install" role="menuitem" hidden>安装到主屏幕</button>
     <button type="button" class="menu-item" id="menu-logout" role="menuitem">退出登录</button>
     <div class="user-menu-sync" id="menu-sync-text">尚未同步</div>
   </div>
@@ -1645,7 +1620,7 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
     <a class="bn-item" data-bn="home" href="#/home"><b>⌂</b><span>首页</span></a>
     <a class="bn-item" data-bn="qb" href="#/qb"><b>题</b><span>题库</span></a>
     <button class="bn-item" type="button" data-toggle-nav><b>☰</b><span>讲义</span></button>
-    <a class="bn-item" data-bn="wrong" href="#/qb/wrong"><b>错</b><span>错题本</span></a>
+    <a class="bn-item" data-bn="quiz" href="#/quiz"><b>✓</b><span>自测</span></a>
     <a class="bn-item" data-bn="profile" href="#/profile"><b>我</b><span>我的</span></a>
   </nav>
 
@@ -1653,7 +1628,7 @@ a.qb-quick:hover{transform:translateY(-3px);border-color:var(--pine-3);color:var
     <div class="search-panel">
       <div class="search-bar">
         <span class="s-ico">⌕</span>
-        <input id="search-input" type="search" placeholder="搜章节、考点、公式、题目…… 如 HRA、SDH、信度、医保、样本量" autocomplete="off" aria-label="搜索关键词">
+        <input id="search-input" type="search" placeholder="搜章节、考点、公式…… 如 HRA、SDH、信度、医保" autocomplete="off" aria-label="搜索关键词">
         <button type="button" data-close-search>ESC</button>
       </div>
       <div class="search-results" id="search-results"></div>
@@ -1837,6 +1812,7 @@ function buildSidebar() {
   html += '<div class="nav-group"><div class="nav-group-title">学习工具</div>'
     + '<a class="nav-link" data-nav="cheat" href="#/cheat/numbers"><span class="nav-num">≡</span><span class="nav-name">速查手册</span></a>'
     + '<a class="nav-link" data-nav="calc" href="#/calc"><span class="nav-num">∑</span><span class="nav-name">计算工坊</span></a>'
+    + '<a class="nav-link" data-nav="quiz" href="#/quiz"><span class="nav-num">✓</span><span class="nav-name">综合自测</span></a>'
     + '<a class="nav-link" data-nav="guide" href="#/guide"><span class="nav-num">i</span><span class="nav-name">使用说明</span></a>'
     + '</div>';
   $('#side-nav').innerHTML = html;
@@ -1855,11 +1831,7 @@ function updateSidebarActive() {
   $$('.bn-item').forEach(a => {
     const k = a.getAttribute('data-bn');
     if (!k) return;
-    const onWrong = currentRoute.name === 'qb' && currentRoute.arg === 'wrong';
-    let active = k === currentRoute.name;
-    if (k === 'wrong' && onWrong) active = true;
-    if (k === 'qb' && onWrong) active = false;
-    a.classList.toggle('is-active', active);
+    a.classList.toggle('is-active', k === currentRoute.name);
   });
 }
 
@@ -1988,7 +1960,7 @@ function renderHome() {
     + '<div class="section-head"><div><h2><small>Roadmap</small>一条主线，五个阶段</h2></div><p>建议按阶段顺序走：先建立视角，再理解社会如何影响健康，然后学会测量与政策，最后落到研究、保障与服务。</p></div>'
     + '<section class="stage-grid">' + stagesHtml + '</section>'
 
-    + '<div class="section-head"><div><h2><small>Toolbox</small>四个学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；学习档案汇总通关进度、错题与收藏。</p></div>'
+    + '<div class="section-head"><div><h2><small>Toolbox</small>四个学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；自测中心负责抽查和收错题。</p></div>'
     + '<section class="tools-grid">'
     +   '<a class="tool-card" href="#/cheat/numbers"><span class="tool-ico">≡</span><h3>速查手册</h3><p>高频数字卡、52组易混对照、15张公式卡、20位人物年份、10条一句话速记，支持关键词搜索与打印。</p><span class="more">去速查 →</span></a>'
     +   '<a class="tool-card" href="#/calc"><span class="tool-ico">∑</span><h3>计算工坊</h3><p>HRA组合危险分数（默认2.04）、评价年龄四型判断、PYLL减寿年数、APGAR家庭功能自评。</p><span class="more">去算一遍 →</span></a>'
@@ -2066,7 +2038,7 @@ function renderChapter(chId) {
 
   const endNav = '<div class="chapter-end no-print">'
     + (prev ? '<a class="end-link" href="#/ch/' + prev.id + '"><small>← 上一章</small><b>第' + prev.num + '章 ' + esc(prev.title) + '</b></a>' : '<span></span>')
-    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/qb/wrong"><small>全书学完 →</small><b>去错题本 / 速查手册</b></a>')
+    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/quiz"><small>全书学完 →</small><b>去综合自测 / 速查手册</b></a>')
     + '</div>';
 
   return '<div class="rise">'
@@ -2077,7 +2049,7 @@ function renderChapter(chId) {
     +   '<div class="chapter-meta"><span>预计 <b>' + (ch.minutes || 30) + ' 分钟</b></span><span>重要度 <b class="stars">' + stars(ch.priority) + '</b> <b>' + priorityText(ch.priority) + '</b></span><span>章末自测 <b>5题</b></span><span>最佳 <b id="ch-best-' + ch.id + '">' + (state.best[ch.id] === undefined ? '—' : state.best[ch.id] + '/5') + '</b></span></div>'
     +   '<div class="chapter-actions no-print">'
     +     '<button type="button" class="btn ' + (done ? 'ghost' : 'primary') + '" data-complete-toggle="' + ch.id + '">' + (done ? '✓ 已通关（点击取消）' : '标记本章已通关') + '</button>'
-    +     '<a class="btn ghost" href="#/qb/wrong">错题本</a>'
+    +     '<a class="btn ghost" href="#/quiz/random">随机自测</a>'
     +     '<button type="button" class="btn ghost" data-print>打印本章</button>'
     +   '</div>'
     + '</header>'
@@ -2609,7 +2581,7 @@ function renderWrongEmpty() {
     + '<div class="runner-score" style="font-size:44px;color:var(--pine)">0</div>'
     + '<h2>错题本还是空的</h2>'
     + '<p>先去做一组随机10题，或者从第1章开始按章自测；答错的题会自动收进来。</p>'
-    + '<div class="calc-actions" style="justify-content:center"><a class="btn primary" href="#/qb/practice">去题库练习</a><a class="btn ghost" href="#/qb/wrong">错题本</a></div>'
+    + '<div class="calc-actions" style="justify-content:center"><a class="btn primary" href="#/quiz/random">随机10题练一组</a><a class="btn ghost" href="#/quiz">回自测中心</a></div>'
     + '</div></div>';
 }
 
@@ -3322,10 +3294,12 @@ function questionCardHTML(q, selected, submitted, extra) {
 function scrollToEl(id, smooth) {
   const el = document.getElementById(id);
   if (!el) return;
-  const offset = window.innerWidth > 940 ? 96 : 70;
-  const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-  try { window.scrollTo({ top: Math.max(0, top), behavior: smooth === false ? 'auto' : 'smooth' }); }
-  catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  try {
+    el.scrollIntoView({ behavior: smooth === false ? 'auto' : 'smooth', block: 'start' });
+  } catch (e) {
+    const top = el.getBoundingClientRect().top + window.pageYOffset - 122;
+    window.scrollTo(0, Math.max(0, top));
+  }
 }
 /* ---- 覆盖 buildSearchIndex ---- */
 function buildSearchIndex() {
@@ -3390,37 +3364,6 @@ function buildSearchIndex() {
     const ch = CH[o.ch] || { num: '', title: '' };
     items.push({ type: '速记', title: '第' + ch.num + '章 ' + ch.title, text: ch.title + ' ' + o.text, snippet: o.text, href: '#/cheat/oneliner' });
   });
-
-  /* —— 题库选择题（697 道） —— */
-  if (typeof QB_QUESTIONS !== 'undefined' && QB_QUESTIONS.length) {
-    QB_QUESTIONS.forEach(function(q) {
-      const stemOne = String(q.stem || '').replace(/\s+/g, ' ').trim();
-      const opts = (q.options || []).join(' ');
-      items.push({
-        type: '选择题',
-        title: '第' + q.chapter + '章 · ' + stemOne.slice(0, 46) + (stemOne.length > 46 ? '…' : ''),
-        text: [q.stem || '', q.sharedStem || '', opts, q.exp || '', q.chapterName || '', (q.tags || []).join(' '), qbTypeName(q)].join(' '),
-        snippet: q.exp || (q.options || []).slice(0, 2).join(' / '),
-        href: '#/qb/study?id=' + q.id,
-        scroll: 'qb-q-' + q.id
-      });
-    });
-  }
-  /* —— 题库主观题（179 道） —— */
-  if (typeof QB_SUBJECTIVE !== 'undefined' && QB_SUBJECTIVE.length) {
-    QB_SUBJECTIVE.forEach(function(q) {
-      const stemOne = String(q.stem || '').replace(/\s+/g, ' ').trim();
-      const tname = (QB_SUBJ_TYPES[q.type] || {}).name || q.typeName || '主观题';
-      items.push({
-        type: '主观题',
-        title: '第' + q.chapter + '章 · ' + tname + '：' + stemOne.slice(0, 38) + (stemOne.length > 38 ? '…' : ''),
-        text: [q.stem || '', q.answerText || '', q.chapterName || '', tname].join(' '),
-        snippet: String(q.answerText || '').replace(/\s+/g, ' ').slice(0, 120),
-        href: '#/qb/subjective?id=' + q.id,
-        scroll: 'qb-subj-' + q.id
-      });
-    });
-  }
   return items;
 }
 /* ---- 覆盖 renderSearchResults ---- */
@@ -3429,9 +3372,7 @@ function renderSearchResults(raw) {
   if (!box) return;
   const q = String(raw || '').trim().toLowerCase();
   if (!q) {
-    const qn = (typeof QB_QUESTIONS !== 'undefined') ? QB_QUESTIONS.length : 0;
-    const sn = (typeof QB_SUBJECTIVE !== 'undefined') ? QB_SUBJECTIVE.length : 0;
-    box.innerHTML = '<div class="search-hint"><b>全局搜索：输入关键词开始。</b>可以试试：<b>SDH</b>、<b>五层模型</b>、<b>HRA</b>、<b>信度</b>、<b>婴儿死亡率</b>、<b>医保</b>、<b>样本量</b>、<b>双向转诊</b>。<br>搜索覆盖 10 个模块正文、闪卡、自测解析、易混对比、30 秒复盘、五大速查库，以及题库中的 <b>' + qn + '</b> 道选择题与 <b>' + sn + '</b> 道主观题（题干、选项、解析、参考答案均可搜）。</div>';
+    box.innerHTML = '<div class="search-hint"><b>输入关键词开始搜索。</b>可以试试：<b>SDH</b>、<b>五层模型</b>、<b>HRA</b>、<b>信度</b>、<b>婴儿死亡率</b>、<b>医保</b>、<b>亲密度</b>、<b>因果链</b>、<b>非特异性</b>。<br>搜索覆盖 10 个模块正文、闪卡、自测解析、易混对比、30 秒复盘及五大速查库。</div>';
     return;
   }
   const terms = q.split(/\s+/).filter(Boolean);
@@ -3450,45 +3391,27 @@ function renderSearchResults(raw) {
       score += cnt;
     });
     if (it.type === '节') score += 2;
-    if (it.type === '选择题') score += 4;
-    if (it.type === '主观题') score += 4;
     scored.push({ it: it, score: score });
   });
   scored.sort((a, b) => b.score - a.score || a.it.title.length - b.it.title.length);
-  const uniq = [], seen = {};
-  for (let i = 0; i < scored.length; i++) {
+  const top = [];
+  const seen = {};
+  for (let i = 0; i < scored.length && top.length < 24; i++) {
     const it = scored[i].it;
     const k = it.href + '|' + (it.scroll || '') + '|' + it.title;
     if (seen[k]) continue;
     seen[k] = 1;
-    uniq.push(it);
-  }
-  const isQb = it => it.type === '选择题' || it.type === '主观题';
-  const hasMain = uniq.some(it => !isQb(it));
-  const hasQb = uniq.some(isQb);
-  const maxMain = hasQb ? 10 : 24;
-  const maxQb = hasMain ? 18 : 24;
-  const top = []; let nMain = 0, nQb = 0;
-  for (let i = 0; i < uniq.length && top.length < 28; i++) {
-    const it = uniq[i];
-    if (isQb(it)) {
-      if (nQb >= maxQb) continue;
-      nQb++;
-    } else {
-      if (nMain >= maxMain) continue;
-      nMain++;
-    }
     top.push(it);
   }
   if (!top.length) {
-    box.innerHTML = '<div class="search-hint">没有找到“<b>' + esc(raw) + '</b>”。换个更短的关键词，或试试“HRA / SDH / 信度 / 医保 / 样本量 / 双向转诊”。</div>';
+    box.innerHTML = '<div class="search-hint">没有找到“<b>' + esc(raw) + '</b>”。换个更短的关键词，或试试“HRA / SDH / 信度 / 医保 / 亲密度 / 两周患病率”。</div>';
     return;
   }
-  box.innerHTML = '<div class="search-hint">共匹配 <b>' + scored.length + '</b> 条，显示前 <b>' + top.length + '</b> 条（讲义/速查与题库均衡展示）。点击直接跳到对应题目或位置，题卡会高亮标出。</div>'
+  box.innerHTML = '<div class="search-hint">找到 <b>' + scored.length + '</b> 条结果，显示前 <b>' + top.length + '</b> 条。点击直接跳到对应位置。</div>'
     + top.map(it => {
-      const tcls = it.type === '选择题' ? ' t-qb' : (it.type === '主观题' ? ' t-subj' : '');
-      return '<a class="search-item" href="' + esc(it.href) + '"' + (it.scroll ? ' data-scroll-after="' + esc(it.scroll) + '"' : '') + '>'
-        + '<span class="search-type' + tcls + '">' + esc(it.type) + '</span>'
+      const href = it.href + (it.href === '#/cheat/numbers' && it.type === '数字' ? '' : '');
+      return '<a class="search-item" href="' + esc(href) + '"' + (it.scroll ? ' data-scroll-after="' + esc(it.scroll) + '"' : '') + '>'
+        + '<span class="search-type">' + esc(it.type) + '</span>'
         + '<span class="search-item-body"><b>' + highlightText(it.title, terms) + '</b>'
         + '<p>' + makeSnippet(it.text, terms) + '</p></span></a>';
     }).join('');
@@ -3768,7 +3691,7 @@ function renderChapter(chId) {
   const tags = (ch.tags || []).slice(0, 8).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   const endNav = '<div class="chapter-end no-print">'
     + (prev ? '<a class="end-link" href="#/ch/' + prev.id + '"><small>← 上一章</small><b>第' + prev.num + '章 ' + esc(prev.title) + '</b></a>' : '<span></span>')
-    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/qb/wrong"><small>全书学完 →</small><b>去错题本 / 速查手册</b></a>')
+    + (next ? '<a class="end-link next" href="#/ch/' + next.id + '"><small>下一章 →</small><b>第' + next.num + '章 ' + esc(next.title) + '</b></a>' : '<a class="end-link next" href="#/quiz"><small>全书学完 →</small><b>去综合自测 / 速查手册</b></a>')
     + '</div>';
   return '<div class="rise">'
     + '<header class="chapter-hero" data-num="' + pad2(ch.num) + '">'
@@ -3778,7 +3701,7 @@ function renderChapter(chId) {
     +   '<div class="chapter-meta"><span>预计 <b>' + (ch.minutes || 30) + ' 分钟</b></span><span>重要度 <b class="stars">' + stars(ch.priority) + '</b> <b>' + priorityText(ch.priority) + '</b></span><span>章末自测 <b>5题</b></span><span>最佳 <b id="ch-best-' + ch.id + '">' + (state.best[ch.id] === undefined ? '—' : state.best[ch.id] + '/5') + '</b></span></div>'
     +   '<div class="chapter-actions no-print">'
     +     '<button type="button" class="btn ' + (done ? 'ghost' : 'primary') + '" data-complete-toggle="' + ch.id + '">' + (done ? '✓ 已通关（点击取消）' : '标记本章已通关') + '</button>'
-    +     '<a class="btn ghost" href="#/qb/wrong">错题本</a>'
+    +     '<a class="btn ghost" href="#/quiz/random">随机自测</a>'
     +     '<button type="button" class="btn ghost" data-print>打印本章</button>'
     +   '</div>'
     + '</header>'
@@ -3947,121 +3870,6 @@ function setLoginError(msg) {
   box.textContent = msg;
 }
 
-let REG = { code: '', verified: false, busy: false };
-function setRegError(step, msg) {
-  const box = document.getElementById(step === 1 ? 'reg-error1' : 'reg-error2');
-  if (!box) return;
-  if (!msg) { box.hidden = true; box.textContent = ''; return; }
-  box.hidden = false;
-  box.textContent = msg;
-}
-function showRegStep(step) {
-  const s1 = document.getElementById('reg-step1');
-  const s2 = document.getElementById('reg-step2');
-  if (s1) s1.hidden = step !== 1;
-  if (s2) s2.hidden = step !== 2;
-}
-function setAuthMode(mode) {
-  const isReg = mode === 'register';
-  const loginForm = document.getElementById('login-form');
-  const regPanel = document.getElementById('register-panel');
-  const title = document.getElementById('auth-title');
-  const sub = document.getElementById('auth-sub');
-  if (loginForm) loginForm.hidden = isReg;
-  if (regPanel) regPanel.hidden = !isReg;
-  if (title) title.textContent = isReg ? '卡密注册' : '账号登录';
-  if (sub) sub.textContent = isReg
-    ? '输入管理员发给你的注册卡密，验证通过后即可创建自己的学习账号。'
-    : '登录后可使用学习讲义、697 道选择题、179 道主观题、模拟考试与云端学习档案。';
-  if (isReg) {
-    REG = { code: '', verified: false, busy: false };
-    showRegStep(1);
-    setRegError(1, ''); setRegError(2, '');
-    const c = document.getElementById('reg-card');
-    if (c) {
-      c.value = '';
-      setTimeout(function() { try { c.focus({ preventScroll: true }); } catch (e) {} }, 50);
-    }
-  } else {
-    setLoginError('');
-    const u = document.getElementById('login-user');
-    if (u) setTimeout(function() { try { u.focus({ preventScroll: true }); } catch (e) {} }, 50);
-  }
-}
-
-async function verifyRegCard() {
-  if (REG.busy) return;
-  const input = document.getElementById('reg-card');
-  const raw = input ? input.value.trim() : '';
-  setRegError(1, '');
-  if (!raw) { setRegError(1, '请输入卡密'); return; }
-  REG.busy = true;
-  const btn = document.getElementById('reg-verify-btn');
-  if (btn) { btn.disabled = true; btn.textContent = '正在验证…'; }
-  try {
-    await api('sm.checkCard', { cardCode: raw });
-    REG.code = raw;
-    REG.verified = true;
-    showRegStep(2);
-    const u = document.getElementById('reg-user');
-    if (u) setTimeout(function() { try { u.focus({ preventScroll: true }); } catch (e) {} }, 60);
-  } catch (err) {
-    setRegError(1, (err && err.message) || '卡密验证失败，请稍后重试');
-  } finally {
-    REG.busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = '验证卡密 →'; }
-  }
-}
-
-async function doRegister() {
-  if (REG.busy) return;
-  setRegError(2, '');
-  const uEl = document.getElementById('reg-user');
-  const pEl = document.getElementById('reg-pass');
-  const p2El = document.getElementById('reg-pass2');
-  const username = (uEl ? uEl.value : '').trim().toLowerCase();
-  const password = pEl ? pEl.value : '';
-  const pass2 = p2El ? p2El.value : '';
-  if (!REG.code) { showRegStep(1); setRegError(1, '请先验证卡密'); return; }
-  if (!/^[a-z0-9][a-z0-9_-]{1,23}$/.test(username)) { setRegError(2, '账号需为 2—24 位小写字母、数字、- 或 _，且以字母或数字开头'); return; }
-  if (password.length < 6 || password.length > 64) { setRegError(2, '密码长度需为 6—64 位'); return; }
-  if (password !== pass2) { setRegError(2, '两次输入的密码不一致'); return; }
-  REG.busy = true;
-  const btn = document.getElementById('reg-submit');
-  if (btn) { btn.disabled = true; btn.textContent = '正在创建账号…'; }
-  showLoading('正在创建账号…');
-  try {
-    const res = await api('sm.register', { cardCode: REG.code, username: username, password: password, device: getDevice() });
-    AUTH.token = res.token;
-    AUTH.user = res.user;
-    try { localStorage.setItem(SM_TOKEN_KEY, res.token); } catch (e) {}
-    REG = { code: '', verified: false, busy: false };
-    showLoading('正在加载学习内容…');
-    try {
-      const bundle = await loadContentBundle(res.token, res.contentVersion);
-      CONTENT = bundle;
-      bootAppWithContent(res.state, res.contentVersion);
-      toast('注册成功，欢迎 ' + res.user.username);
-    } catch (loadErr) {
-      showLoading('账号已创建，正在进入…');
-      setTimeout(function() { location.reload(); }, 400);
-    }
-  } catch (err) {
-    const msg = (err && err.message) || '注册失败，请稍后重试';
-    hideLoading();
-    if (err && (err.code === 'CARD_INVALID' || err.code === 'CARD_USED' || err.code === 'CARD_FAIL')) {
-      REG.code = ''; REG.verified = false;
-      showRegStep(1);
-      setRegError(1, msg);
-    } else {
-      setRegError(2, msg);
-    }
-  } finally {
-    REG.busy = false;
-    if (btn) { btn.disabled = false; btn.textContent = '创建账号并登录 →'; }
-  }
-}
-
 function showLoading(msg) {
   const el = document.getElementById('boot-loading');
   const m = document.getElementById('boot-msg');
@@ -4080,7 +3888,6 @@ function showAuthScreen(msg) {
   if (app) app.hidden = true;
   if (auth) auth.hidden = false;
   hideLoading();
-  setAuthMode('login');
   setLoginError(msg || '');
   if (location.hash && location.hash !== '#/login') {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -4306,7 +4113,7 @@ function bootAppWithContent(serverState, version) {
   state = mergeYbState(localYb, serverState && serverState.yb);
   qbState = normalizeQbState(mergeQbState(localQb, serverState && serverState.qb));
   qbUi = defaultQbUi();
-  ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '', lastCard: '', cardBusy: false, cardNotice: '' };
+  ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '' };
   smCurrentUser = AUTH.user;
   smReady = true;
   smLastSyncAt = 0;
@@ -4391,22 +4198,6 @@ async function bootCloud() {
       eye.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
     });
   }
-
-  // 卡密注册面板
-  const toReg = document.getElementById('auth-to-register');
-  if (toReg) toReg.addEventListener('click', function() { setAuthMode('register'); });
-  const toLogin1 = document.getElementById('auth-to-login');
-  if (toLogin1) toLogin1.addEventListener('click', function() { setAuthMode('login'); });
-  const toLogin2 = document.getElementById('auth-to-login2');
-  if (toLogin2) toLogin2.addEventListener('click', function() { setAuthMode('login'); });
-  const verifyBtn = document.getElementById('reg-verify-btn');
-  if (verifyBtn) verifyBtn.addEventListener('click', function() { verifyRegCard(); });
-  const regSubmit = document.getElementById('reg-submit');
-  if (regSubmit) regSubmit.addEventListener('click', function() { doRegister(); });
-  const regCard = document.getElementById('reg-card');
-  if (regCard) regCard.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); verifyRegCard(); } });
-  const regPass2 = document.getElementById('reg-pass2');
-  if (regPass2) regPass2.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); doRegister(); } });
 
   // 用户菜单
   document.addEventListener('click', function(e) {
@@ -4633,6 +4424,29 @@ function qbIsWrong(id) { return !!qbState.wrong[id]; }
 function qbIsFav(id) { return qbState.favs.indexOf(Number(id)) >= 0; }
 function qbSubjMastered(id) { return !!(qbState.subj[id] && qbState.subj[id].m); }
 
+/* 按章练习：某章全部题目、单题状态与章节答题卡统计 */
+function qbChapterQs(ch) {
+  return QB_QUESTIONS.filter(function(q) { return String(q.chapter) === String(ch); });
+}
+function qbQuestionStatus(q) {
+  const id = (q && typeof q === 'object') ? q.id : q;
+  const rec = qbState.records[id];
+  if (!rec || !(rec.a > 0)) return 'new';      // 没做过
+  if (qbState.wrong[id]) return 'wrong';        // 最近一次答错
+  return 'right';                               // 最近一次答对
+}
+function qbChapterStats(ch) {
+  const list = qbChapterQs(ch);
+  let right = 0, wrong = 0, fresh = 0;
+  list.forEach(function(q) {
+    const st = qbQuestionStatus(q);
+    if (st === 'right') right += 1;
+    else if (st === 'wrong') wrong += 1;
+    else fresh += 1;
+  });
+  return { total: list.length, right: right, wrong: wrong, fresh: fresh, answered: right + wrong };
+}
+
 function qbApplyResult(q, selected, doSave) {
   const ok = qbCheckAnswer(q, selected);
   const rec = qbState.records[q.id] || { a: 0, c: 0, m: 0, ts: 0 };
@@ -4707,18 +4521,8 @@ function qbSummaryServer(s) {
   };
 }
 
-function qbHashParam(name) {
-  try {
-    const h = location.hash || '';
-    const i = h.indexOf('?');
-    if (i < 0) return '';
-    return new URLSearchParams(h.slice(i + 1)).get(name) || '';
-  } catch (e) { return ''; }
-}
-function qbFocusId() { return qbHashParam('id'); }
 function qbStudyCard(q, index) {
   const fav = qbIsFav(q.id), mas = qbIsMastered(q.id);
-  const focusCls = String(qbFocusId()) === String(q.id) ? ' is-focus' : '';
   const tags = (q.tags || []).map(function(t) { return '<span class="qb-tag">' + esc(t) + '</span>'; }).join('');
   const optHtml = (q.options || []).map(function(o, i) {
     const letter = String.fromCharCode(65 + i);
@@ -4726,7 +4530,7 @@ function qbStudyCard(q, index) {
     return '<div class="qb-opt-row ' + (correct ? 'is-correct' : '') + '"><span class="qb-letter">' + letter + '</span><span>' + esc(o) + '</span></div>';
   }).join('');
   const noteHtml = q.note ? '<div class="qb-note"><b>说明：</b>' + esc(q.note) + '</div>' : '';
-  return '<article class="qb-card' + focusCls + '" data-qid="' + q.id + '" id="qb-q-' + q.id + '">'
+  return '<article class="qb-card" data-qid="' + q.id + '" id="qb-q-' + q.id + '">'
     + '<div class="qb-card-top"><div class="qb-meta"><span class="qb-badge">' + esc(qbTypeName(q)) + '</span>'
     + '<span>第' + q.chapter + '章 ' + esc(q.chapterName || '') + '</span>' + tags + '</div>'
     + '<div class="qb-card-tools">'
@@ -4760,14 +4564,17 @@ function qbFilterTabs(options, current, attr) {
 /* =========================================================
    题库视图：首页、背题、练习、主观题
    ========================================================= */
-function qbPageHead(eyebrow, title, desc, backHref) {
+function qbPageHead(eyebrow, title, desc, backHref, backLabel) {
   return '<div class="page-head"><div>'
-    + (backHref ? '<a class="qb-back" href="' + backHref + '">← 返回题库</a>' : '<span class="eyebrow">' + esc(eyebrow) + '</span>')
+    + (backHref ? '<a class="qb-back" href="' + backHref + '">← ' + esc(backLabel || '返回题库') + '</a>' : '<span class="eyebrow">' + esc(eyebrow) + '</span>')
     + '<h1>' + esc(title) + '</h1><p>' + desc + '</p></div></div>';
 }
 
 function renderQb() {
   const sub = currentRoute.arg || '';
+  if (sub === 'chapters') return renderQbChapters();
+  const chMatch = /^ch(\d+)$/.exec(sub);
+  if (chMatch) return renderQbChapter(Number(chMatch[1]));
   if (sub === 'study') return renderQbStudy();
   if (sub === 'practice') return renderQbPractice();
   if (sub === 'mock') return renderQbMock();
@@ -4786,7 +4593,7 @@ function renderQbHome() {
       + '<b>' + h.score + ' 分</b><span>' + h.correct + ' / ' + h.count + ' 题</span><span>' + qbFmtDur(h.usedSec) + '</span></div>';
   }).join('') : '<p class="qb-empty-line">还没有模考记录，先完成一次模拟考试试试。</p>';
   return '<div class="rise qb-wrap">'
-    + qbPageHead('QUESTION BANK', '题库训练', '把 697 道选择题与 179 道主观题全部装进学习路径：先背题，再练习，最后用模考检验。错题、收藏、掌握标记与成绩自动同步云端。', '')
+    + qbPageHead('QUESTION BANK', '题库训练', '把 ' + QB_QUESTIONS.length + ' 道选择题与 ' + QB_SUBJECTIVE.length + ' 道主观题全部装进学习路径：先背题，再按章练习，最后用模考检验。错题、收藏、掌握标记与成绩自动同步云端。', '')
     + '<div class="qb-stats">'
     +   '<div class="qb-stat"><small>选择题</small><b>' + QB_QUESTIONS.length + '</b><span>A1 ' + QB_TYPE_COUNTS.A1 + ' · A3 ' + QB_TYPE_COUNTS.A3 + ' · X ' + QB_TYPE_COUNTS.X + '</span></div>'
     +   '<div class="qb-stat"><small>主观题</small><b>' + QB_SUBJECTIVE.length + '</b><span>名解 / 简答 / 论述 / 病例</span></div>'
@@ -4799,13 +4606,12 @@ function renderQbHome() {
     +   '<a class="qb-quick" href="#/qb/study"><span class="qb-quick-ico pine">目</span><h3>背题模式</h3><p>按章节、题型、掌握状态筛选；答案解析直接展开，适合第一遍快速过题。</p><span class="qb-more">去背题 →</span></a>'
     +   '<div class="qb-quick"><span class="qb-quick-ico terra">练</span><h3>随机练习</h3><p>立刻抽 20 题逐题作答，提交后立即看答案解析，答错自动进错题本。</p>'
     +     '<div class="qb-quick-actions"><button type="button" class="btn primary small" data-qb-start="random" data-count="20">随机 20 题</button><button type="button" class="btn ghost small" data-qb-start="random" data-count="50">随机 50 题</button></div></div>'
-    +   '<div class="qb-quick"><span class="qb-quick-ico gold">章</span><h3>按章练习</h3><p>从某一章随机抽题（最多 20 题），适合看完讲义立刻巩固。</p>'
-    +     '<div class="qb-quick-actions"><select id="qb-home-chapter" class="qb-select">' + qbChapterOptions('ALL', true, QB_CHAPTERS, '选择章节…') + '</select><button type="button" class="btn primary small" data-qb-start-chapter>开始</button></div></div>'
+    +   '<a class="qb-quick" href="#/qb/chapters"><span class="qb-quick-ico gold">章</span><h3>按章练习</h3><p>按章节查看答题卡（绿=答对、红=答错、灰=未做），每一章练习展示该章全部题目，不再只抽 20 题。</p><span class="qb-more">进入按章练习 →</span></a>'
     +   '<a class="qb-quick" href="#/qb/mock"><span class="qb-quick-ico blue">考</span><h3>模拟考试</h3><p>自选题量、范围与时长，倒计时交卷，整卷回顾逐题解析。</p><span class="qb-more">进入考场 →</span></a>'
-    +   '<a class="qb-quick" href="#/qb/subjective"><span class="qb-quick-ico plum">答</span><h3>主观题</h3><p>179 道名词解释、简答、论述与病例分析，参考答案可展开，掌握记录单独统计。</p><span class="qb-more">去主观题 →</span></a>'
+    +   '<a class="qb-quick" href="#/qb/subjective"><span class="qb-quick-ico plum">答</span><h3>主观题</h3><p>' + QB_SUBJECTIVE.length + ' 道名词解释、简答、论述与病例分析，参考答案可展开，掌握记录单独统计。</p><span class="qb-more">去主观题 →</span></a>'
     +   '<a class="qb-quick" href="#/qb/wrong"><span class="qb-quick-ico terra">错</span><h3>错题本</h3><p>当前 ' + s.wrong + ' 道错题；可以集中重练、逐题移出，答对后自动清除。</p><span class="qb-more">错题重练 →</span></a>'
     +   '<a class="qb-quick" href="#/qb/fav"><span class="qb-quick-ico gold">★</span><h3>我的收藏</h3><p>当前 ' + s.favs + ' 道收藏题；随时随地回看，或一键开始收藏练习。</p><span class="qb-more">查看收藏 →</span></a>'
-    +   '<a class="qb-quick" href="#/qb/study"><span class="qb-quick-ico pine">≡</span><h3>题库速览</h3><p>19 章全覆盖，共 ' + QB_CHAPTERS.length + ' 个章节分组；支持关键词搜题干、选项与解析。</p><span class="qb-more">查看全部 →</span></a>'
+    +   '<a class="qb-quick" href="#/qb/study"><span class="qb-quick-ico pine">≡</span><h3>题库速览</h3><p>' + QB_CHAPTERS.length + ' 章全覆盖，共 ' + QB_QUESTIONS.length + ' 道选择题；支持关键词搜题干、选项与解析。</p><span class="qb-more">查看全部 →</span></a>'
     + '</div>'
     + '<section class="qb-panel"><div class="qb-panel-head"><h2>最近模考</h2><span class="qb-sub">共 ' + qbState.mockHistory.length + ' 次 · 最高 ' + s.bestExam + ' 分</span></div>' + histHtml + '</section>'
     + '</div>';
@@ -4828,21 +4634,11 @@ function qbFilteredStudy() {
       return toks.every(function(t) { return base.indexOf(t) >= 0; });
     });
   }
-  const fid = qbFocusId();
-  if (fid && QB_BY_ID[fid]) {
-    const fq = QB_BY_ID[fid];
-    list = [fq].concat(list.filter(function(q) { return String(q.id) !== String(fq.id); }));
-  }
   return list;
 }
 
 function renderQbStudy() {
   const ui = qbUi.study;
-  const fid = qbFocusId();
-  if (fid && QB_BY_ID[fid] && window._qbFocusSeen !== fid) {
-    ui.chapter = 'ALL'; ui.type = 'ALL'; ui.status = 'all'; ui.q = ''; ui.limit = 40;
-    window._qbFocusSeen = fid;
-  } else if (!fid) window._qbFocusSeen = '';
   const list = qbFilteredStudy();
   const shown = list.slice(0, ui.limit);
   const typeTabs = qbFilterTabs([
@@ -4871,21 +4667,119 @@ function renderQbStudy() {
     + '</div>';
 }
 
+/* ---------------- 按章练习：章节列表与章节答题卡 ---------------- */
+function qbChapterCardHtml(c, st) {
+  return '<a class="qb-chapter-card" href="#/qb/ch' + c.no + '">'
+    + '<div class="qb-chapter-head"><b>第 ' + c.no + ' 章</b><span>共 ' + st.total + ' 题</span></div>'
+    + '<h3 class="qb-chapter-name">' + esc(c.name || '') + '</h3>'
+    + '<div class="qb-chapter-stats">'
+    +   '<span class="qb-ch-pill right">答对 ' + st.right + '</span>'
+    +   '<span class="qb-ch-pill wrong">答错 ' + st.wrong + '</span>'
+    +   '<span class="qb-ch-pill new">未做 ' + st.fresh + '</span>'
+    + '</div>'
+    + '<div class="qb-chapter-more">查看章节答题卡 / 开始全章练习 →</div>'
+    + '</a>';
+}
+
+function renderQbChapters() {
+  let right = 0, wrong = 0, fresh = 0, total = 0;
+  const cards = QB_CHAPTERS.map(function(c) {
+    const st = qbChapterStats(c.no);
+    right += st.right; wrong += st.wrong; fresh += st.fresh; total += st.total;
+    return qbChapterCardHtml(c, st);
+  }).join('');
+  return '<div class="rise qb-wrap">'
+    + '<div class="page-head"><div>'
+    +   '<a class="qb-back" href="#/qb">← 返回题库</a>'
+    +   '<span class="eyebrow">CHAPTER PRACTICE</span><h1>按章练习</h1>'
+    +   '<p>每一章都会展示该章节的全部题目，不再只抽 20 题。点击章节查看答题卡：<b>绿色=答对，红色=答错，灰色=未做</b>；也可从答题卡点题号直接开始练习。</p>'
+    + '</div></div>'
+    + '<div class="qb-stats">'
+    +   '<div class="qb-stat"><small>全部章节</small><b>' + QB_CHAPTERS.length + '</b><span>共 ' + total + ' 道选择题</span></div>'
+    +   '<div class="qb-stat"><small>已做</small><b>' + (right + wrong) + '</b><span>答对 ' + right + ' · 答错 ' + wrong + '</span></div>'
+    +   '<div class="qb-stat"><small>没做过</small><b>' + fresh + '</b><span>按章节答题卡逐章清空</span></div>'
+    + '</div>'
+    + '<div class="qb-chapter-list">' + cards + '</div>'
+    + '</div>';
+}
+
+function qbChapterSheetHtml(ch) {
+  const list = qbChapterQs(ch);
+  return list.map(function(q, i) {
+    const st = qbQuestionStatus(q);
+    const label = '第 ' + (i + 1) + ' 题 ' + (st === 'right' ? '答对' : st === 'wrong' ? '答错' : '没做过');
+    return '<button type="button" class="qb-sheet-btn ' + st + '" data-qb-chapter-jump="' + i + '" data-ch="' + esc(ch) + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</button>';
+  }).join('');
+}
+
+function renderQbChapter(ch) {
+  const c = QB_CHAPTERS.find(function(x) { return String(x.no) === String(ch); });
+  if (!c) return '<div class="rise qb-wrap">' + qbPageHead('', '章节不存在', '没有找到这个章节，请返回按章练习重新选择。', '#/qb/chapters') + '</div>';
+  const list = qbChapterQs(ch);
+  if (!list.length) return '<div class="rise qb-wrap">' + qbPageHead('', '第 ' + c.no + ' 章 · ' + (c.name || ''), '本章暂无选择题。', '#/qb/chapters') + '</div>';
+  const st = qbChapterStats(ch);
+  return '<div class="rise qb-wrap">'
+    + '<div class="page-head"><div>'
+    +   '<a class="qb-back" href="#/qb/chapters">← 返回按章练习</a>'
+    +   '<span class="eyebrow">CHAPTER ' + c.no + '</span>'
+    +   '<h1>第 ' + c.no + ' 章 · ' + esc(c.name || '') + '</h1>'
+    +   '<p>本章共 <b>' + st.total + '</b> 道选择题。章节练习会按顺序展示本章全部题目，不再抽 20 题；每答一题都会同步更新下方答题卡和云端记录。</p>'
+    + '</div></div>'
+    + '<div class="qb-stats">'
+    +   '<div class="qb-stat"><small>本章题量</small><b>' + st.total + '</b><span>全部题目一起练</span></div>'
+    +   '<div class="qb-stat"><small>已做</small><b>' + st.answered + '</b><span>答对 ' + st.right + ' · 答错 ' + st.wrong + '</span></div>'
+    +   '<div class="qb-stat"><small>答对</small><b style="color:#1c6b45">' + st.right + '</b><span>最近一次答对</span></div>'
+    +   '<div class="qb-stat"><small>答错</small><b style="color:#9b2c1c">' + st.wrong + '</b><span>最近一次答错</span></div>'
+    +   '<div class="qb-stat"><small>没做过</small><b>' + st.fresh + '</b><span>还没留下作答记录</span></div>'
+    + '</div>'
+    + '<section class="qb-panel qb-chapter-sheet-panel">'
+    +   '<div class="qb-panel-head"><h2>章节答题卡</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>没做过</span></div>'
+    +   '<p class="qb-sub">根据你的学习记录生成：绿色=最近一次答对，红色=最近一次答错，灰色=没做过。点击任意题号可从该题开始全章练习。</p>'
+    +   '<div class="qb-sheet-grid qb-chapter-sheet-grid">' + qbChapterSheetHtml(ch) + '</div>'
+    + '</section>'
+    + '<div class="qb-chapter-actions">'
+    +   '<button type="button" class="btn primary" data-qb-start-chapter-detail="' + esc(ch) + '">开始全章练习（全部 ' + st.total + ' 题）</button>'
+    +   '<button type="button" class="btn ghost" data-qb-start-chapter-wrong="' + esc(ch) + '"' + (st.wrong ? '' : ' disabled') + '>只练本章错题（' + st.wrong + '）</button>'
+    +   '<button type="button" class="btn ghost" data-qb-start-chapter-new="' + esc(ch) + '"' + (st.fresh ? '' : ' disabled') + '>只练本章未做题（' + st.fresh + '）</button>'
+    +   '<a class="btn ghost" href="#/qb/chapters">返回章节列表</a>'
+    + '</div>'
+    + '</div>';
+}
+
 /* ---------------- 选择题练习 ---------------- */
+function qbPracticeAnsweredCount(p) {
+  return p.ids.filter(function(id) { return !!p.submitted[id]; }).length;
+}
+
+function qbPracticeSheetHtml(p, clickable) {
+  return p.ids.map(function(id, i) {
+    const st = p.submitted[id] ? (p.results[id] ? 'right' : 'wrong') : 'new';
+    const label = '第 ' + (i + 1) + ' 题 ' + (st === 'right' ? '答对' : st === 'wrong' ? '答错' : '未做') + (i === p.idx ? '（当前题）' : '');
+    if (clickable === false) return '<span class="qb-sheet-btn ' + st + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</span>';
+    const cls = 'qb-sheet-btn ' + st + (i === p.idx ? ' current' : '');
+    return '<button type="button" class="' + cls + '" data-qb-practice-jump="' + i + '" title="' + label + '" aria-label="' + label + '">' + (i + 1) + '</button>';
+  }).join('');
+}
+
 function startQbPractice(opts) {
   opts = opts || {};
   const mode = opts.mode || 'random';
-  let ids = [], title = '';
-  if (mode === 'custom' && Array.isArray(opts.ids)) {
-    ids = opts.ids.filter(function(id) { return !!QB_BY_ID[id]; });
-    title = opts.title || '专项练习';
+  let ids = [], title = '', chapter = null;
+  if (Array.isArray(opts.ids) && opts.ids.length) {
+    const seen = {};
+    ids = opts.ids.map(Number).filter(function(id) {
+      if (!QB_BY_ID[id] || seen[id]) return false;
+      seen[id] = 1;
+      return true;
+    });
+    chapter = opts.chapter != null && opts.chapter !== '' ? String(opts.chapter) : null;
+    title = opts.title || (chapter ? ('第 ' + chapter + ' 章 · 专项练习（' + ids.length + ' 题）') : ('专项练习（' + ids.length + ' 题）'));
   } else if (mode === 'chapter') {
-    const ch = String(opts.chapter || '');
-    let pool = QB_QUESTIONS.filter(function(q) { return String(q.chapter) === ch; });
+    chapter = String(opts.chapter || '');
+    const pool = qbChapterQs(chapter);
     if (!pool.length) { toast('请选择有题目的章节'); return; }
-    pool = shuffle(pool);
-    ids = pool.slice(0, opts.count || 20).map(function(q) { return q.id; });
-    title = '第 ' + ch + ' 章 · ' + (pool[0].chapterName || '') + '（' + ids.length + ' 题）';
+    ids = pool.map(function(q) { return q.id; });
+    title = '第 ' + chapter + ' 章 · ' + (pool[0].chapterName || '') + ' · 全章练习（' + ids.length + ' 题）';
   } else if (mode === 'wrong') {
     ids = shuffle(Object.keys(qbState.wrong).map(Number).filter(function(id) { return !!QB_BY_ID[id]; }));
     title = '错题重练（' + ids.length + ' 题）';
@@ -4900,7 +4794,13 @@ function startQbPractice(opts) {
     title = '随机练习（' + ids.length + ' 题）';
   }
   if (!ids.length) { toast('没有可练习的题目'); return; }
-  qbUi.practice = { ids: ids, idx: 0, answers: {}, submitted: {}, correct: 0, wrong: 0, wrongIds: [], title: title, mode: mode, startedAt: Date.now(), done: false };
+  const startIdx = Math.max(0, Math.min(ids.length - 1, Number(opts.startIdx) || 0));
+  qbUi.practice = {
+    ids: ids, idx: startIdx, answers: {}, submitted: {}, results: {},
+    correct: 0, wrong: 0, wrongIds: [], title: title,
+    mode: chapter && mode === 'custom' ? 'chapter' : mode,
+    chapter: chapter, startedAt: Date.now(), done: false
+  };
   if (location.hash === '#/qb/practice') render(); else go('#/qb/practice');
   window.scrollTo(0, 0);
 }
@@ -4910,8 +4810,12 @@ function qbPracticeCardHtml(p) {
   if (!q) return '<div class="qb-empty"><b>题目不存在</b></div>';
   const sel = p.answers[q.id] || [];
   const submitted = !!p.submitted[q.id];
-  const ok = submitted && qbCheckAnswer(q, sel);
+  const ok = submitted && (p.results[q.id] !== undefined ? !!p.results[q.id] : qbCheckAnswer(q, sel));
   const multi = qbKind(q) === 'multi';
+  const fav = qbIsFav(q.id), mas = qbIsMastered(q.id);
+  const answered = qbPracticeAnsweredCount(p);
+  const allDone = answered === p.ids.length;
+  const isLast = p.idx >= p.ids.length - 1;
   const opts = q.options.map(function(o, i) {
     let cls = 'qb-opt';
     if (submitted) {
@@ -4928,12 +4832,18 @@ function qbPracticeCardHtml(p) {
     feedback = '<div class="qb-feedback ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ 回答正确' : '✗ 回答错误') + '</b><span>正确答案：<b>' + qbLetters(q) + '</b>' + (ok ? '' : '　你的答案：' + your) + '</span></div>'
       + '<div class="qb-exp"><div class="qb-exp-head">解析</div><p>' + esc(q.exp || '') + '</p>' + (q.note ? '<div class="qb-note"><b>说明：</b>' + esc(q.note) + '</div>' : '') + '<div class="qb-source">' + esc(qbPagesLabel(q)) + '</div></div>';
   }
+  let nextLabel = '下一题 →';
+  if (allDone) nextLabel = '查看本组结果 →';
+  else if (isLast) nextLabel = '去完成未做题 →';
   const actions = submitted
-    ? '<div class="qb-practice-foot"><span class="qb-hint">' + (p.idx >= p.ids.length - 1 ? '这是本组最后一题' : '看完解析后继续下一题') + '</span><button type="button" class="btn primary" data-qb-practice-next>' + (p.idx >= p.ids.length - 1 ? '查看本组结果 →' : '下一题 →') + '</button></div>'
+    ? '<div class="qb-practice-foot"><span class="qb-hint">' + (allDone ? '全部题目已作答，可以查看本组成绩与答题卡' : (isLast ? '还有题目未做，点击后会跳到第一道未做题' : '看完解析后继续下一题')) + '</span><button type="button" class="btn primary" data-qb-practice-next>' + nextLabel + '</button></div>'
     : '<div class="qb-practice-foot"><span class="qb-hint">' + (multi ? 'X 型题：选出所有正确选项后提交（少选、错选均不得分）' : '单选题：选择最恰当的一项后提交') + '</span><button type="button" class="btn primary" data-qb-practice-submit' + (sel.length ? '' : ' disabled') + '>提交答案</button></div>';
   return '<article class="qb-card qb-practice-card">'
     + '<div class="qb-card-top"><div class="qb-meta"><span class="qb-badge">' + esc(qbTypeName(q)) + '</span><span>第' + q.chapter + '章 ' + esc(q.chapterName || '') + '</span></div>'
-    + '<span class="qb-progress-txt">第 ' + (p.idx + 1) + ' / ' + p.ids.length + ' 题</span></div>'
+    + '<div class="qb-practice-card-tools"><div class="qb-card-tools">'
+    +   '<button type="button" class="qb-mini ' + (fav ? 'on' : '') + '" data-qb-fav="' + q.id + '">' + (fav ? '★ 已收藏' : '☆ 收藏') + '</button>'
+    +   '<button type="button" class="qb-mini ' + (mas ? 'on' : '') + '" data-qb-mastered="' + q.id + '">' + (mas ? '✓ 已掌握' : '标记掌握') + '</button>'
+    + '</div><span class="qb-progress-txt">第 ' + (p.idx + 1) + ' / ' + p.ids.length + ' 题</span></div></div>'
     + (q.sharedStem ? '<div class="qb-shared"><b>共用题干</b><p>' + esc(q.sharedStem) + '</p></div>' : '')
     + '<h3 class="qb-stem">' + esc(q.stem) + '</h3><div class="qb-options qb-opt-buttons">' + opts + '</div>' + feedback + actions + '</article>';
 }
@@ -4943,40 +4853,86 @@ function updatePracticeDom() {
   if (!p) return;
   const host = document.getElementById('qb-practice-card');
   if (host) host.innerHTML = qbPracticeCardHtml(p);
+  const answered = qbPracticeAnsweredCount(p);
+  const unanswered = Math.max(0, p.ids.length - answered);
   const pill = document.getElementById('qb-practice-stats');
-  if (pill) pill.textContent = '正确 ' + p.correct + ' · 错误 ' + p.wrong + ' · 剩余 ' + Math.max(0, p.ids.length - p.idx - (p.submitted[p.ids[p.idx]] ? 1 : 0));
+  if (pill) pill.textContent = '答对 ' + p.correct + ' · 答错 ' + p.wrong + ' · 未做 ' + unanswered;
   const bar = document.getElementById('qb-practice-bar');
-  if (bar) bar.style.width = (p.ids.length ? (((p.idx + (p.submitted[p.ids[p.idx]] ? 1 : 0)) / p.ids.length) * 100) : 0).toFixed(1) + '%';
+  if (bar) bar.style.width = (p.ids.length ? ((answered / p.ids.length) * 100) : 0).toFixed(1) + '%';
+  const sheet = document.getElementById('qb-practice-sheet');
+  if (sheet) sheet.innerHTML = qbPracticeSheetHtml(p);
+  const fin = document.getElementById('qb-practice-finish-btn');
+  if (fin) fin.textContent = '查看结果（已答 ' + answered + ' / ' + p.ids.length + '）';
+}
+
+function finishQbPractice(force) {
+  const p = qbUi.practice;
+  if (!p || p.done) return;
+  const answered = qbPracticeAnsweredCount(p);
+  const unanswered = p.ids.length - answered;
+  if (unanswered > 0 && !force) {
+    if (!window.confirm('还有 ' + unanswered + ' 题未做，未做的题会在答题卡中保持“未做”。确定现在查看结果吗？')) return;
+  }
+  p.done = true;
+  render();
+  window.scrollTo(0, 0);
 }
 
 function renderQbPractice() {
   const p = qbUi.practice;
   if (!p) {
     return '<div class="rise qb-wrap">'
-      + qbPageHead('', '选择题练习', '选一种方式开始练习，提交后立即出答案和解析；答错的题会自动进入错题本。', '#/qb')
+      + qbPageHead('', '选择题练习', '选一种方式开始练习：提交后立即出答案解析，答错自动进错题本，答对后自动移出；章节练习会展示该章节全部题目，含章节答题卡。', '#/qb')
       + '<div class="qb-practice-setup">'
+      + '<div class="qb-panel"><h2>按章练习 · 全章题目</h2><p class="qb-sub">按章查看答题卡（绿色答对、红色答错、灰色没做过）；每一章展示该章节全部题目，不再只抽 20 题。</p><div class="qb-quick-actions"><a class="btn primary" href="#/qb/chapters">选择章节 / 查看章节答题卡 →</a></div></div>'
       + '<div class="qb-panel"><h2>随机练习</h2><p class="qb-sub">从全部 ' + QB_QUESTIONS.length + ' 道选择题中随机抽取。</p><div class="qb-quick-actions"><button type="button" class="btn primary" data-qb-start="random" data-count="20">随机 20 题</button><button type="button" class="btn ghost" data-qb-start="random" data-count="50">随机 50 题</button></div></div>'
-      + '<div class="qb-panel"><h2>按章练习</h2><p class="qb-sub">每一章最多抽 20 题。</p><div class="qb-quick-actions"><select id="qb-practice-chapter" class="qb-select">' + qbChapterOptions('ALL', true) + '</select><button type="button" class="btn primary" data-qb-practice-chapter>开始</button></div></div>'
       + '<div class="qb-panel"><h2>错题 / 收藏</h2><p class="qb-sub">错题 ' + Object.keys(qbState.wrong).length + ' 道 · 收藏 ' + qbState.favs.length + ' 道</p><div class="qb-quick-actions"><button type="button" class="btn ghost" data-qb-start="wrong">错题重练</button><button type="button" class="btn ghost" data-qb-start="fav">收藏重练</button></div></div>'
       + '</div></div>';
   }
   if (p.done) {
     const total = p.ids.length;
-    const acc = total ? Math.round(p.correct / total * 100) : 0;
-    const wrongCards = p.wrongIds.length ? p.wrongIds.map(function(id, i) { const q = QB_BY_ID[id]; return q ? qbStudyCard(q, i) : ''; }).join('') : '<div class="qb-empty"><b>本组全部答对！</b><p>可以继续随机练一组，或者去模拟考试检验速度。</p></div>';
+    const answered = qbPracticeAnsweredCount(p);
+    const unanswered = Math.max(0, total - answered);
+    const acc = answered ? Math.round(p.correct / answered * 100) : 0;
+    const isChapter = !!p.chapter;
+    const wrongCards = p.wrongIds.length ? p.wrongIds.map(function(id, i) { const q = QB_BY_ID[id]; return q ? qbStudyCard(q, i) : ''; }).join('')
+      : (unanswered ? '<div class="qb-empty"><b>本组没有错题</b><p>还有 ' + unanswered + ' 题未做，可以在章节答题卡中继续完成。</p></div>'
+        : '<div class="qb-empty"><b>本组全部答对！</b><p>可以继续随机练一组，或者去模拟考试检验速度。</p></div>');
+    let actions = '';
+    if (isChapter) {
+      actions = '<button type="button" class="btn primary" data-qb-start-chapter-detail="' + esc(p.chapter) + '">重做本章全部 ' + total + ' 题</button>'
+        + (p.wrong ? '<button type="button" class="btn ghost" data-qb-start-chapter-wrong="' + esc(p.chapter) + '">只练本章错题（' + p.wrong + '）</button>' : '')
+        + (unanswered ? '<button type="button" class="btn ghost" data-qb-start-chapter-new="' + esc(p.chapter) + '">练习本章未做（' + unanswered + '）</button>' : '')
+        + '<a class="btn ghost" href="#/qb/ch' + p.chapter + '">返回章节答题卡</a>';
+    } else {
+      actions = '<button type="button" class="btn primary" data-qb-start="random" data-count="20">再来一组 20 题</button><button type="button" class="btn ghost" data-qb-practice-exit>返回题库</button>';
+    }
+    const resultSheet = qbPracticeSheetHtml(Object.assign({}, p, { idx: -1 }), false);
     return '<div class="rise qb-wrap">'
-      + qbPageHead('', '练习结果', p.title, '#/qb')
-      + '<div class="qb-result-hero"><div class="qb-result-score"><b>' + p.correct + '</b><span>/ ' + total + ' 题</span></div>'
-      + '<div><h2>正确率 ' + acc + '%</h2><p>答对 ' + p.correct + ' 题，答错 ' + p.wrong + ' 题。' + (p.wrong ? '错题已自动进入错题本，下面可以立刻对照解析。' : '状态不错，继续保持。') + '</p>'
-      + '<div class="qb-quick-actions"><button type="button" class="btn primary" data-qb-start="random" data-count="20">再来一组 20 题</button><button type="button" class="btn ghost" data-qb-practice-exit>返回题库</button></div></div></div>'
-      + (p.wrongIds.length ? '<div class="qb-section-title"><h2>本组错题回顾</h2></div><div class="qb-list">' + wrongCards + '</div>' : '')
+      + qbPageHead('', '练习结果', p.title, isChapter ? '#/qb/ch' + p.chapter : '#/qb', isChapter ? '返回章节答题卡' : '返回题库')
+      + '<div class="qb-result-hero"><div class="qb-result-score' + (answered && acc < 60 ? ' qb-score-low' : '') + '"><b>' + p.correct + '</b><span>/ ' + total + ' 题</span></div>'
+      + '<div><h2>' + (answered ? ('正确率 ' + acc + '%' + (unanswered ? '（按已答 ' + answered + ' 题计算）' : '')) : '尚未作答') + '</h2><p>已答 ' + answered + ' / ' + total + ' 题：答对 ' + p.correct + ' 题，答错 ' + p.wrong + ' 题，未做 ' + unanswered + ' 题。' + (p.wrong ? '错题已自动进入错题本，下面可以立刻对照解析，答对后会自动移出。' : (unanswered ? '未做的题在答题卡中显示为灰色，可继续练习。' : '状态不错，继续保持。')) + '</p>'
+      + '<div class="qb-quick-actions">' + actions + '</div></div></div>'
+      + '<section class="qb-panel"><div class="qb-panel-head"><h2>' + (isChapter ? '章节答题卡（本次）' : '本组答题卡') + '</h2><span class="qb-sheet-legend"><i class="right"></i>答对 <i class="wrong"></i>答错 <i class="new"></i>未做</span></div>'
+      + '<div class="qb-sheet-grid qb-result-sheet-grid">' + resultSheet + '</div></section>'
+      + (p.wrongIds.length ? '<div class="qb-section-title"><h2>本组错题回顾</h2></div><div class="qb-list">' + wrongCards + '</div>' : wrongCards)
       + '</div>';
   }
-  const pct = p.ids.length ? (((p.idx + (p.submitted[p.ids[p.idx]] ? 1 : 0)) / p.ids.length) * 100) : 0;
+  const answered = qbPracticeAnsweredCount(p);
+  const unanswered = Math.max(0, p.ids.length - answered);
+  const pct = p.ids.length ? (answered / p.ids.length * 100) : 0;
   return '<div class="rise qb-wrap">'
-    + '<div class="qb-practice-top"><a class="qb-back" href="#/qb">← 退出练习</a><div class="qb-practice-title"><b>' + esc(p.title) + '</b><span id="qb-practice-stats">正确 ' + p.correct + ' · 错误 ' + p.wrong + '</span></div><button type="button" class="btn ghost small" data-qb-practice-exit>结束本组</button></div>'
+    + '<div class="qb-practice-top"><a class="qb-back" href="' + (p.chapter ? '#/qb/ch' + p.chapter : '#/qb') + '">← ' + (p.chapter ? '返回章节答题卡' : '返回题库') + '</a><div class="qb-practice-title"><b>' + esc(p.title) + '</b><span id="qb-practice-stats">答对 ' + p.correct + ' · 答错 ' + p.wrong + ' · 未做 ' + unanswered + '</span></div><button type="button" class="btn ghost small" data-qb-practice-finish>结束并看结果</button></div>'
     + '<div class="qb-progressbar"><i id="qb-practice-bar" style="width:' + pct.toFixed(1) + '%"></i></div>'
-    + '<div id="qb-practice-card">' + qbPracticeCardHtml(p) + '</div>'
+    + '<div class="qb-exam-grid qb-practice-grid">'
+    +   '<div id="qb-practice-card">' + qbPracticeCardHtml(p) + '</div>'
+    +   '<aside class="qb-sheet-panel">'
+    +     '<div class="qb-sheet-head"><b>' + (p.chapter ? '章节答题卡' : '本组答题卡') + '</b><span class="qb-sheet-legend"><i class="right"></i>对 <i class="wrong"></i>错 <i class="new"></i>未做</span></div>'
+    +     '<div class="qb-sheet-grid" id="qb-practice-sheet">' + qbPracticeSheetHtml(p) + '</div>'
+    +     '<p class="qb-sheet-tip">点击题号可跳转；已提交的题目会保留判分与解析。</p>'
+    +     '<div class="qb-sheet-actions"><button type="button" class="btn primary small" id="qb-practice-finish-btn" data-qb-practice-finish>查看结果（已答 ' + answered + ' / ' + p.ids.length + '）</button><button type="button" class="btn ghost small" data-qb-practice-exit>退出练习</button></div>'
+    +   '</aside>'
+    + '</div>'
     + '</div>';
 }
 
@@ -4996,18 +4952,13 @@ function qbFilteredSubj() {
       return toks.every(function(t) { return base.indexOf(t) >= 0; });
     });
   }
-  const fid = qbFocusId();
-  if (fid && QB_SUBJ_BY_ID[fid]) {
-    const fq = QB_SUBJ_BY_ID[fid];
-    list = [fq].concat(list.filter(function(q) { return String(q.id) !== String(fq.id); }));
-  }
   return list;
 }
 
 function qbSubjCard(q, index) {
   const mas = qbSubjMastered(q.id);
   const typeName = (QB_SUBJ_TYPES[q.type] || {}).name || q.typeName || q.type;
-  return '<article class="qb-card qb-subj-card' + (String(qbFocusId()) === String(q.id) ? ' is-focus' : '') + '" id="qb-subj-' + q.id + '">'
+  return '<article class="qb-card qb-subj-card" id="qb-subj-' + q.id + '">'
     + '<div class="qb-card-top"><div class="qb-meta"><span class="qb-badge blue">' + esc(typeName) + '</span><span>第' + q.chapter + '章 ' + esc(q.chapterName || '') + '</span><span class="qb-tag">主观题</span></div>'
     + '<div class="qb-card-tools"><button type="button" class="qb-mini ' + (mas ? 'on' : '') + '" data-qb-subj-master="' + q.id + '">' + (mas ? '✓ 已掌握' : '标记已掌握') + '</button></div></div>'
     + '<h3 class="qb-stem"><span class="qb-no">' + (index + 1) + '.</span> ' + esc(q.stem) + '</h3>'
@@ -5017,11 +4968,6 @@ function qbSubjCard(q, index) {
 
 function renderQbSubjective() {
   const ui = qbUi.subj;
-  const fid = qbFocusId();
-  if (fid && QB_SUBJ_BY_ID[fid] && window._qbSubjFocusSeen !== fid) {
-    ui.chapter = 'ALL'; ui.type = 'ALL'; ui.status = 'all'; ui.q = ''; ui.limit = 30;
-    window._qbSubjFocusSeen = fid;
-  } else if (!fid) window._qbSubjFocusSeen = '';
   const list = qbFilteredSubj();
   const shown = list.slice(0, ui.limit);
   const typeTabs = qbFilterTabs([
@@ -5334,7 +5280,7 @@ function qbMockJump(i) {
 /* =========================================================
    个人中心、管理员后台、弹窗、备份导入导出
    ========================================================= */
-let ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '', lastCard: '', cardBusy: false, cardNotice: '' };
+let ADMIN = { loading: false, loaded: false, data: null, error: '', detail: null, search: '', notice: '' };
 let ADMIN_MODAL = null;
 let ADMIN_BUSY = false;
 
@@ -5394,58 +5340,6 @@ function syncProfileSyncLabel() {
 }
 
 /* ---------------- 管理员后台 ---------------- */
-async function generateAdminCard() {
-  if (ADMIN.cardBusy) return;
-  if (!(AUTH.user && AUTH.user.role === 'admin')) { toast('仅管理员可生成卡密'); return; }
-  ADMIN.cardBusy = true;
-  ADMIN.cardNotice = '';
-  renderAdminIntoView();
-  try {
-    const res = await api('sm.admin.generateCard', { token: AUTH.token });
-    ADMIN.lastCard = res.cardCode || '';
-    if (ADMIN.data && ADMIN.data.totals) ADMIN.data.totals.cardsUnused = (ADMIN.data.totals.cardsUnused || 0) + 1;
-  } catch (err) {
-    if (err && err.code === 'AUTH') { forceLogout('登录状态已失效，请重新登录'); return; }
-    ADMIN.cardNotice = (err && err.message) || '卡密生成失败，请稍后重试';
-  } finally {
-    ADMIN.cardBusy = false;
-    renderAdminIntoView();
-  }
-}
-
-function adminCopyCard() {
-  const code = ADMIN.lastCard;
-  if (!code) { toast('暂无可复制的卡密'); return; }
-  const done = function() {
-    const el = document.getElementById('admin-card-copied');
-    if (el) el.hidden = false;
-    toast('卡密已复制');
-  };
-  const fallback = function() {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, code.length);
-      const ok = document.execCommand('copy');
-      ta.remove();
-      if (ok) done(); else toast('复制失败，请手动选择卡密复制');
-    } catch (e) {
-      toast('复制失败，请手动选择卡密复制');
-    }
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(done).catch(fallback);
-  } else {
-    fallback();
-  }
-}
-
 async function loadAdminOverview(force) {
   if (!(AUTH.user && AUTH.user.role === 'admin')) return;
   if (ADMIN.loading) return;
@@ -5519,7 +5413,7 @@ function renderAdmin() {
     : '<div class="qb-empty"><b>没有找到账号</b><p>换个关键词，或点“新增账号”开通一个。</p></div>';
   const content = d.content || {};
   return '<div class="rise qb-wrap">'
-    + qbPageHead('ADMIN', '管理员后台', '查看所有学习账号的进度与成绩、新增账号、生成注册卡密、修改密码、查看密码、停用/启用或删除账号。数据来自微信云开发，实时读取。', '')
+    + qbPageHead('ADMIN', '管理员后台', '查看所有学习账号的进度与成绩、新增账号、修改密码、查看密码、停用/启用或删除账号。数据来自微信云开发，实时读取。', '')
     + '<div class="qb-stats">'
     +   '<div class="qb-stat"><small>账号总数</small><b>' + (t.accounts || 0) + '</b><span>普通账号 ' + (t.users || 0) + ' 个</span></div>'
     +   '<div class="qb-stat"><small>24 小时活跃</small><b>' + (t.active24h || 0) + '</b><span>按最近登录时间统计</span></div>'
@@ -5527,18 +5421,6 @@ function renderAdmin() {
     +   '<div class="qb-stat"><small>题库已练总计</small><b>' + (t.qbAnsweredTotal || 0) + '</b><span>累计作答 ' + (t.qbAttemptsTotal || 0) + ' 次</span></div>'
     +   '<div class="qb-stat"><small>累计正确率</small><b>' + (t.qbAccuracy || 0) + '%</b><span>答对 ' + (t.qbCorrectTotal || 0) + ' / ' + (t.qbAttemptsTotal || 0) + '</span></div>'
     +   '<div class="qb-stat"><small>云端内容版本</small><b>' + esc(content.version || '—') + '</b><span>选择 ' + (content.choiceCount || 0) + ' · 主观 ' + (content.subjCount || 0) + '</span></div>'
-    + '</div>'
-    + '<div class="admin-card-panel">'
-    +   '<div class="admin-card-head"><div><h2>注册卡密</h2><p class="qb-sub">每次生成 1 个随机卡密，发给要注册的用户；一张卡密只能注册 1 个账号，注册成功后立即销毁作废。</p></div>'
-    +   '<button type="button" class="btn primary small" data-admin-gencard' + (ADMIN.cardBusy ? ' disabled' : '') + '>' + (ADMIN.cardBusy ? '生成中…' : '生成卡密') + '</button></div>'
-    +   (ADMIN.cardNotice ? '<p class="admin-card-notice">' + esc(ADMIN.cardNotice) + '</p>' : '')
-    +   (ADMIN.lastCard
-        ? '<div class="admin-card-result"><span class="admin-card-label">新卡密（仅本次显示，刷新后不再保留，请立即复制发给用户）</span>'
-          + '<span class="admin-card-code" id="admin-card-code">' + esc(ADMIN.lastCard) + '</span>'
-          + '<button type="button" class="btn ghost small" data-admin-copycard>复制卡密</button>'
-          + '<span class="admin-card-copied" id="admin-card-copied" hidden>已复制</span></div>'
-        : '')
-    +   '<p class="qb-sub" style="margin:10px 0 0">当前可用卡密：<b>' + (t.cardsUnused || 0) + '</b> 张</p>'
     + '</div>'
     + '<div class="admin-toolbar">'
     +   '<div class="qb-searchbox"><input id="admin-search" type="search" value="' + esc(ADMIN.search) + '" placeholder="搜索账号名 / 角色 / 状态"><button type="button" class="btn ghost small" data-admin-search>搜索</button></div>'
@@ -5819,6 +5701,7 @@ function buildSidebar() {
   html += '<div class="nav-group"><div class="nav-group-title">学习工具</div>'
     + '<a class="nav-link" data-nav="cheat" href="#/cheat/numbers"><span class="nav-num">≡</span><span class="nav-name">速查手册</span></a>'
     + '<a class="nav-link" data-nav="calc" href="#/calc"><span class="nav-num">∑</span><span class="nav-name">计算工坊</span></a>'
+    + '<a class="nav-link" data-nav="quiz" href="#/quiz"><span class="nav-num">✓</span><span class="nav-name">综合自测</span></a>'
     + '<a class="nav-link" data-nav="guide" href="#/guide"><span class="nav-num">i</span><span class="nav-name">使用说明</span></a>'
     + '</div>';
   html += '<div class="nav-group"><div class="nav-group-title">我的</div>'
@@ -5849,9 +5732,15 @@ function setBreadcrumb(route) {
     html = '<a href="#/home">首页</a> / <b>综合自测 · ' + label + '</b>';
   } else if (route.name === 'guide') html = '<a href="#/home">首页</a> / <b>使用说明</b>';
   else if (route.name === 'qb') {
-    const map = { study: '背题模式', practice: '选择题练习', mock: '模拟考试', wrong: '错题本', fav: '我的收藏', subjective: '主观题专项' };
+    const map = { chapters: '按章练习', study: '背题模式', practice: '选择题练习', mock: '模拟考试', wrong: '错题本', fav: '我的收藏', subjective: '主观题专项' };
+    const chMatch = /^ch(\d+)$/.exec(route.arg || '');
+    let label = map[route.arg] || '题库训练';
+    if (chMatch) {
+      const c = QB_CHAPTERS.find(function(x) { return String(x.no) === chMatch[1]; });
+      label = '按章练习 · 第' + chMatch[1] + '章' + (c && c.name ? ' ' + c.name : '');
+    }
     if (!route.arg) html = '<a href="#/home">首页</a> / <b>题库训练</b>';
-    else html = '<a href="#/home">首页</a> / <a href="#/qb">题库训练</a> / <b>' + esc(map[route.arg] || '题库训练') + '</b>';
+    else html = '<a href="#/home">首页</a> / <a href="#/qb">题库训练</a> / <b>' + esc(label) + '</b>';
   } else if (route.name === 'profile') html = '<a href="#/home">首页</a> / <b>个人中心</b>';
   else if (route.name === 'admin') html = '<a href="#/home">首页</a> / <b>管理员后台</b>';
   else html = '<a href="#/home">首页</a> / 未找到';
@@ -5908,14 +5797,14 @@ function renderHome() {
     +         '<div class="ring-copy"><b>' + (passed === 0 ? '还没出发' : (passed >= total ? '全部通关' : '已达标 ' + pct + '%')) + '</b><p>' + (passed === 0 ? '每章章末自测达到 4/5（80%）记“达标通关”；题库另设正确率、错题本与模考成绩。' : (passed >= total ? '讲义已达标，接下来用题库和模考把知识点变成得分能力。' : '继续按顺序推进讲义；每章章末 5 题全部提交即自动评级。')) + '</p></div></div>'
     +       '<a class="btn" href="#/ch/' + targetCh.id + '">' + (done > 0 ? '接着上次学 →' : '现在开始 →') + '</a>'
     +     '</div>'
-    +     '<div class="hero-note"><i>✎</i><div><b>怎么用最省力？</b><br>讲义按“一张图 → 核心节 → 章末 5 题”推进；每学完一章，到题库做对应章节练习。刷题时先用背题模式过一遍，再用随机 20 题和模考检验。Ctrl / ⌘ + K 可全站搜索。</div></div>'
+    +     '<div class="hero-note"><i>✎</i><div><b>怎么用最省力？</b><br>讲义按“一张图 → 核心节 → 章末 5 题”推进；每学完一章，到题库做对应章节练习（全章全部题目，可看答对/答错/未做答题卡）。刷题时先用背题模式过一遍，再用随机 20 题和模考检验。Ctrl / ⌘ + K 可全站搜索。</div></div>'
     +   '</aside>'
     + '</section>'
 
     + '<div class="section-head"><div><h2><small>Question Bank</small>题库训练</h2></div><p>选择题与主观题分开管理：选择题会自动记录正确率、错题与掌握状态；主观题独立成板块，不污染选择题错题本。</p></div>'
     + '<section class="tools-grid qb-home-tools">'
     +   '<a class="tool-card" href="#/qb/study"><span class="tool-ico">目</span><h3>背题模式</h3><p>按章节、题型、状态筛选，答案和解析直接展开；共 ' + QB_QUESTIONS.length + ' 道选择题，已练 ' + qs.answered + ' 道。</p><span class="more">去背题 →</span></a>'
-    +   '<a class="tool-card" href="#/qb/practice"><span class="tool-ico">练</span><h3>随机 / 章节练习</h3><p>每次抽 20 题逐题作答，提交立即看解析；答错自动进错题本。当前错题 ' + qs.wrong + ' 道。</p><span class="more">去练习 →</span></a>'
+    +   '<a class="tool-card" href="#/qb/practice"><span class="tool-ico">练</span><h3>随机 / 按章练习</h3><p>随机练习每次抽 20 题；按章练习展示该章全部题目，并可查看答对/答错/未做答题卡；答错自动进错题本。当前错题 ' + qs.wrong + ' 道。</p><span class="more">去练习 →</span></a>'
     +   '<a class="tool-card" href="#/qb/mock"><span class="tool-ico">考</span><h3>模拟考试</h3><p>自选题量、范围（综合/A1/A3/X）与时长，倒计时交卷并给出整卷解析。最高 ' + (qs.exams ? qs.bestExam + ' 分' : '—') + '。</p><span class="more">进考场 →</span></a>'
     +   '<a class="tool-card" href="#/qb/subjective"><span class="tool-ico">答</span><h3>主观题专项</h3><p>' + QB_SUBJECTIVE.length + ' 道名词解释、简答、论述与病例分析，参考答案可展开，掌握情况单独统计。</p><span class="more">看主观题 →</span></a>'
     + '</section>'
@@ -5923,10 +5812,11 @@ function renderHome() {
     + '<div class="section-head"><div><h2><small>Roadmap</small>一条主线，五个阶段</h2></div><p>建议按阶段顺序走：先建立视角，再理解社会如何影响健康，然后学会测量与政策，最后落到研究、保障与服务。</p></div>'
     + '<section class="stage-grid">' + stagesHtml + '</section>'
 
-    + '<div class="section-head"><div><h2><small>Toolbox</small>学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；学习档案汇总通关进度、错题与收藏。</p></div>'
+    + '<div class="section-head"><div><h2><small>Toolbox</small>学习工具</h2></div><p>速查手册适合考前快速过；计算工坊把最容易丢分的公式变成“动手就会”；自测中心负责抽查和收错题。</p></div>'
     + '<section class="tools-grid">'
     +   '<a class="tool-card" href="#/cheat/numbers"><span class="tool-ico">≡</span><h3>速查手册</h3><p>高频数字卡、易混对照、公式卡、人物年份与一句话速记，支持关键词搜索与打印。</p><span class="more">去速查 →</span></a>'
     +   '<a class="tool-card" href="#/calc"><span class="tool-ico">∑</span><h3>计算工坊</h3><p>HRA 组合危险分数、评价年龄四型判断、PYLL 减寿年数、APGAR 家庭功能自评。</p><span class="more">去算一遍 →</span></a>'
+    +   '<a class="tool-card" href="#/quiz"><span class="tool-ico">✓</span><h3>综合自测</h3><p>随机抽 10 题、按章刷 5 题、错题本重练；答对移出，答错保留，进度云端同步。</p><span class="more">去自测 →</span></a>'
     +   '<a class="tool-card" href="#/profile"><span class="tool-ico">我</span><h3>学习档案</h3><p>查看讲义达标、题库正确率、模考成绩与错题收藏，可导出备份或手动同步。</p><span class="more">看档案 →</span></a>'
     + '</section>'
 
@@ -5947,7 +5837,7 @@ function renderGuide() {
     + '<li><b>先看每章骨架</b><small>章首的情境导入、一句话大概念、学习目标和信息图，帮助先知道“这章在讲什么”。</small></li>'
     + '<li><b>再读核心节</b><small>正文按考点组织：绿色是重点、红色是易错、蓝色是例子、金色是口诀；表格和卡片用于快速对照，不必逐字背。</small></li>'
     + '<li><b>章末自测</b><small>每章 5 道自测题，达到 4/5（80%）记“达标通关”；错题自动进入一阶段错题本，答对后自动移出。</small></li>'
-    + '<li><b>题库训练</b><small>背题模式快速建立印象；随机/章节练习逐题作答并自动收集错题；模考自选题量与时长；主观题单独成板块，参考答案可展开。</small></li>'
+    + '<li><b>题库训练</b><small>背题模式快速建立印象；按章练习展示全章全部题目并提供答题卡（答对/答错/未做）；随机练习每次抽 20 题；模考自选题量与时长；主观题单独成板块，参考答案可展开。</small></li>'
     + '<li><b>学习档案</b><small>个人中心汇总讲义、题库、模考数据；学习记录按账号保存在云端，换设备登录同一账号即可继续。</small></li>'
     + '</ul></section>'
     + '<section class="guide-card"><h2>二、包含的 ' + CHAPTERS.length + ' 个讲义模块</h2><ol class="guide-list">' + chList + '</ol></section>'
@@ -5970,7 +5860,6 @@ function renderGuide() {
 function render() {
   if (!smReady) return;
   const route = parseHash();
-  if (route.name === 'quiz') { location.hash = '#/qb/wrong'; return; }
   currentRoute = route;
   if (!(route.name === 'qb' && route.arg === 'mock')) qbMockResult = null;
   document.body.classList.remove('nav-open');
@@ -6025,7 +5914,6 @@ function render() {
   }
   updateSidebarActive();
   updateProgressUI();
-  if (typeof consumeScrollTarget === 'function') consumeScrollTarget();
 }
 
 /* ---------------- 事件：点击 ---------------- */
@@ -6051,8 +5939,6 @@ document.addEventListener('click', function(e) {
 
   /* —— 管理员后台 —— */
   if (hit('[data-admin-refresh]')) { loadAdminOverview(true); return; }
-  if (hit('[data-admin-gencard]')) { generateAdminCard(); return; }
-  if (hit('[data-admin-copycard]')) { adminCopyCard(); return; }
   if (hit('[data-admin-add]')) { openModal('add', {}); return; }
   const eye = hit('[data-admin-eye]');
   if (eye) {
@@ -6125,6 +6011,46 @@ document.addEventListener('click', function(e) {
     return;
   }
 
+  /* —— 按章练习 / 章节答题卡 —— */
+  const startChDetail = hit('[data-qb-start-chapter-detail]');
+  if (startChDetail) {
+    const ch = startChDetail.getAttribute('data-qb-start-chapter-detail');
+    startQbPractice({ mode: 'chapter', chapter: ch });
+    return;
+  }
+  const startChWrong = hit('[data-qb-start-chapter-wrong]');
+  if (startChWrong) {
+    const ch = startChWrong.getAttribute('data-qb-start-chapter-wrong');
+    const ids = qbChapterQs(ch).filter(function(q) { return qbQuestionStatus(q) === 'wrong'; }).map(function(q) { return q.id; });
+    if (!ids.length) { toast('本章目前没有错题'); return; }
+    startQbPractice({ mode: 'custom', chapter: ch, ids: ids, title: '第 ' + ch + ' 章 · 错题重练（' + ids.length + ' 题）' });
+    return;
+  }
+  const startChNew = hit('[data-qb-start-chapter-new]');
+  if (startChNew) {
+    const ch = startChNew.getAttribute('data-qb-start-chapter-new');
+    const ids = qbChapterQs(ch).filter(function(q) { return qbQuestionStatus(q) === 'new'; }).map(function(q) { return q.id; });
+    if (!ids.length) { toast('本章的题目都已经做过了'); return; }
+    startQbPractice({ mode: 'custom', chapter: ch, ids: ids, title: '第 ' + ch + ' 章 · 未做题练习（' + ids.length + ' 题）' });
+    return;
+  }
+  const chJump = hit('[data-qb-chapter-jump]');
+  if (chJump) {
+    const ch = chJump.getAttribute('data-ch');
+    const idx = Math.max(0, Number(chJump.getAttribute('data-qb-chapter-jump')) || 0);
+    const fullList = qbChapterQs(ch);
+    const cur = qbUi.practice;
+    const curFull = cur && !cur.done && String(cur.chapter) === String(ch) && cur.ids.length === fullList.length;
+    if (curFull) {
+      cur.idx = Math.max(0, Math.min(cur.ids.length - 1, idx));
+      if (location.hash === '#/qb/practice') { updatePracticeDom(); window.scrollTo(0, 0); }
+      else go('#/qb/practice');
+    } else {
+      startQbPractice({ mode: 'chapter', chapter: ch, startIdx: idx });
+    }
+    return;
+  }
+
   /* —— 开始练习 —— */
   const startBtn = hit('[data-qb-start]');
   if (startBtn) {
@@ -6138,14 +6064,14 @@ document.addEventListener('click', function(e) {
     const sel = document.getElementById('qb-home-chapter');
     const ch = sel ? sel.value : 'ALL';
     if (!ch || ch === 'ALL') { toast('请先选择章节'); return; }
-    startQbPractice({ mode: 'chapter', chapter: ch, count: 20 });
+    startQbPractice({ mode: 'chapter', chapter: ch });
     return;
   }
   if (hit('[data-qb-practice-chapter]')) {
     const sel = document.getElementById('qb-practice-chapter');
     const ch = sel ? sel.value : 'ALL';
     if (!ch || ch === 'ALL') { toast('请先选择章节'); return; }
-    startQbPractice({ mode: 'chapter', chapter: ch, count: 20 });
+    startQbPractice({ mode: 'chapter', chapter: ch });
     return;
   }
   const pick = hit('[data-qb-pick]');
@@ -6173,21 +6099,52 @@ document.addEventListener('click', function(e) {
     if (!sel.length) return;
     const ok = qbApplyResult(q, sel, true);
     p.submitted[q.id] = true;
+    p.results[q.id] = ok;
     if (ok) p.correct += 1;
     else { p.wrong += 1; p.wrongIds.push(q.id); }
     updatePracticeDom();
     return;
   }
+  const practiceJump = hit('[data-qb-practice-jump]');
+  if (practiceJump) {
+    const p = qbUi.practice;
+    if (!p || p.done) return;
+    const idx = Number(practiceJump.getAttribute('data-qb-practice-jump'));
+    p.idx = Math.max(0, Math.min(p.ids.length - 1, idx || 0));
+    updatePracticeDom();
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (hit('[data-qb-practice-finish]')) {
+    finishQbPractice(false);
+    return;
+  }
   if (hit('[data-qb-practice-next]')) {
     const p = qbUi.practice;
-    if (!p) return;
-    if (p.idx < p.ids.length - 1) { p.idx += 1; updatePracticeDom(); window.scrollTo(0, 0); }
-    else { p.done = true; render(); window.scrollTo(0, 0); }
+    if (!p || p.done) return;
+    const firstUnanswered = p.ids.findIndex(function(id) { return !p.submitted[id]; });
+    if (firstUnanswered < 0) {
+      p.done = true;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (p.idx < p.ids.length - 1) p.idx += 1;
+    else {
+      p.idx = firstUnanswered;
+      toast('还有 ' + (p.ids.length - qbPracticeAnsweredCount(p)) + ' 题未做，已跳到第一道未做题');
+    }
+    updatePracticeDom();
+    window.scrollTo(0, 0);
     return;
   }
   if (hit('[data-qb-practice-exit]')) {
+    const ch = qbUi.practice && qbUi.practice.chapter;
     qbUi.practice = null;
-    if (location.hash === '#/qb/practice') render(); else go('#/qb');
+    if (ch) {
+      if (location.hash === '#/qb/ch' + ch) render(); else go('#/qb/ch' + ch);
+    } else if (location.hash === '#/qb/practice') render();
+    else go('#/qb');
     return;
   }
 
@@ -6286,37 +6243,6 @@ bootCloud();
 
 })();
 
-
-/* ================= PWA：安装提示 + Service Worker ================= */
-(function() {
-  var deferredPwaPrompt = null;
-  window.addEventListener('beforeinstallprompt', function(e) {
-    e.preventDefault();
-    deferredPwaPrompt = e;
-    var b = document.getElementById('menu-install');
-    if (b) b.hidden = false;
-  });
-  window.addEventListener('appinstalled', function() {
-    var b = document.getElementById('menu-install');
-    if (b) b.hidden = true;
-    deferredPwaPrompt = null;
-  });
-  document.addEventListener('click', function(e) {
-    var btn = e.target.closest && e.target.closest('#menu-install');
-    if (!btn) return;
-    if (deferredPwaPrompt) {
-      deferredPwaPrompt.prompt();
-      deferredPwaPrompt.userChoice.then(function() { deferredPwaPrompt = null; btn.hidden = true; }).catch(function() {});
-    } else if (typeof toast === 'function') {
-      toast('请用浏览器菜单“添加到主屏幕 / 安装应用”完成安装');
-    }
-  });
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', function() {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
-    });
-  }
-})();
 </script>
 </body>
 </html>
